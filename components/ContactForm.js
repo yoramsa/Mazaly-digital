@@ -142,34 +142,53 @@ export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
         </div>
       </div>
 
-      <div className="mz-form-row">
-        <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-type">{f.projectTypeLabel}</label>
-          <select
-            className="mz-form-input mz-form-select"
-            id="ct-type"
-            value={values.projectType}
-            onChange={setField("projectType")}
-            aria-invalid={!!errors.projectType}
-            aria-describedby={errors.projectType ? "ct-type-err" : undefined}
-          >
-            <option value="">{f.projectTypePlaceholder}</option>
-            {f.projectTypeOptions.map((opt) => (
-              <option value={opt} key={opt}>{opt}</option>
-            ))}
-          </select>
-          {errors.projectType && <p className="mz-form-error" id="ct-type-err">{errors.projectType}</p>}
-        </div>
-        <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-budget">{f.budgetLabel}</label>
-          <input
-            className="mz-form-input"
-            id="ct-budget"
-            value={values.budget}
-            onChange={setField("budget")}
-            placeholder={f.budgetPh}
-          />
-        </div>
+      <fieldset
+        className="mz-form-field mz-pick"
+        role="radiogroup"
+        aria-required="true"
+        aria-invalid={!!errors.projectType}
+        aria-describedby={errors.projectType ? "ct-type-err" : "ct-type-hint"}
+      >
+        <legend className="mz-form-label">{f.projectTypeLabel}</legend>
+        <p className="mz-pick-hint" id="ct-type-hint">{f.projectTypeHint}</p>
+        {f.projectTypeGroups.map((group, gi) => (
+          <div className="mz-pick-group" key={gi}>
+            {group.label && <p className="mz-pick-group-label">{group.label}</p>}
+            <div className="mz-pick-list">
+              {group.options.map((opt, oi) => {
+                const on = values.projectType === opt;
+                return (
+                  <label className={`mz-pick-chip${on ? " is-on" : ""}`} key={opt} style={{ "--i": gi * 6 + oi }}>
+                    <input
+                      type="radio"
+                      name="projectType"
+                      value={opt}
+                      checked={on}
+                      onChange={setField("projectType")}
+                    />
+                    <span className="mz-pick-orb" aria-hidden="true">
+                      <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>
+                    </span>
+                    <span className="mz-pick-text">{opt}</span>
+                    <span className="mz-pick-burst" aria-hidden="true"></span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        {errors.projectType && <p className="mz-form-error" id="ct-type-err">{errors.projectType}</p>}
+      </fieldset>
+
+      <div className="mz-form-field">
+        <label className="mz-form-label" htmlFor="ct-budget">{f.budgetLabel}</label>
+        <input
+          className="mz-form-input"
+          id="ct-budget"
+          value={values.budget}
+          onChange={setField("budget")}
+          placeholder={f.budgetPh}
+        />
       </div>
 
       <div className="mz-form-field">

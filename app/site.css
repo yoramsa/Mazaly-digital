@@ -284,6 +284,12 @@
 .pr-light-zone .mz-form-select { background-image: linear-gradient(45deg, transparent 50%, var(--pr-violet) 50%), linear-gradient(135deg, var(--pr-violet) 50%, transparent 50%); background-position: calc(100% - 22px) center, calc(100% - 17px) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
 [dir="rtl"] .pr-light-zone .mz-form-select { background-position: 22px center, 17px center; }
 .pr-light-zone .mz-form-select option { background: #fff; color: var(--pr-ink); }
+.pr-light-zone .mz-pick-hint { color: #7a6c8c; }
+.pr-light-zone .mz-pick-group-label { color: var(--pr-violet); }
+.pr-light-zone .mz-pick-chip { background: #faf4fb; border-color: #dccbe6; color: var(--pr-ink); font-family: var(--pr-font); letter-spacing: -0.01em; }
+.pr-light-zone .mz-pick-chip.is-on { color: #fff; border-color: transparent; }
+.pr-light-zone .mz-pick-orb { border-color: #c4a6e3; background: #fff; }
+.pr-light-zone .mz-pick-chip.is-on .mz-pick-orb { border-color: #fff; }
 .pr-light-zone .mz-form-error { color: #be123c; font-size: 14px; }
 .pr-light-zone .mz-form-done { background: #fff; border: 1px solid var(--pr-line); }
 .pr-light-zone .mz-form-done p { color: var(--pr-ink); }
