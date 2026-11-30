@@ -21,8 +21,8 @@ const SHOWCASE = {
     title: "Une invitation de Bar Mitsva qui s'ouvre comme une vraie enveloppe",
     text: "Animation d'ouverture, version française et hébraïque, confirmation de présence en ligne et suivi des réponses en temps réel.",
     tags: ["Enveloppe animée", "FR / עברית", "RSVP en ligne", "Suivi des invités"],
-    cta: "Voir l'invitation",
-    href: "https://david-sebag-bm.vercel.app/fr?demo=1",
+    cta: "Je veux la même",
+    message: "Bonjour Mazaly Digital, j'ai vu l'exemple d'invitation digitale de Bar Mitsva sur votre site et je souhaiterais une invitation comme celle-ci.",
     alt: "Carte d'invitation de Bar Mitsva réalisée par Mazaly Digital",
   },
 };
@@ -240,10 +240,10 @@ export default function SiteHome({ lang, fontClass }) {
             <div className="pr-wrap">
               <a
                 className="pr-showcase-card rv"
-                href={SHOWCASE[lang].href}
+                href={waLink(SHOWCASE[lang].message)}
                 target="_blank"
                 rel="noopener"
-                onClick={() => track("showcase_click", { lang, item: "bar-mitsva" })}
+                onClick={() => track("whatsapp_click", { lang, source: "showcase-bar-mitsva" })}
               >
                 <div className="pr-showcase-art">
                   <Image src="/images/refonte/invitation-barmitsva.webp" alt={SHOWCASE[lang].alt} width={720} height={720} sizes="(max-width: 899px) 70vw, 380px" />
