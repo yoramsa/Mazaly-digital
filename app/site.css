@@ -195,7 +195,7 @@
 
 /* Réalisation "showcase" : vraies captures du site client dans des mockups (identité du client dans la scène) */
 .pr-work-showcase { display: flex; flex-direction: column; border-color: rgba(214, 188, 255, 0.34); }
-.pr-hj-stage { position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 4 / 3.7; background: radial-gradient(60% 70% at 14% 18%, rgba(46, 204, 113, 0.34), transparent 62%), radial-gradient(55% 65% at 88% 12%, rgba(30, 144, 255, 0.4), transparent 62%), radial-gradient(60% 70% at 84% 96%, rgba(255, 79, 163, 0.34), transparent 62%), radial-gradient(45% 55% at 8% 98%, rgba(255, 212, 0, 0.3), transparent 62%), linear-gradient(160deg, #2c1457, #1a0b34); }
+.pr-hj-stage { position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 4 / 3.35; background: radial-gradient(60% 70% at 14% 18%, rgba(46, 204, 113, 0.34), transparent 62%), radial-gradient(55% 65% at 88% 12%, rgba(30, 144, 255, 0.4), transparent 62%), radial-gradient(60% 70% at 84% 96%, rgba(255, 79, 163, 0.34), transparent 62%), radial-gradient(45% 55% at 8% 98%, rgba(255, 212, 0, 0.3), transparent 62%), linear-gradient(160deg, #2c1457, #1a0b34); }
 .pr-hj-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.85; background-image: radial-gradient(circle 4px at 8% 14%, #ffd400 90%, transparent), radial-gradient(circle 3px at 24% 80%, #2ecc71 90%, transparent), radial-gradient(circle 4px at 93% 32%, #ff4fa3 90%, transparent), radial-gradient(circle 3px at 78% 90%, #1e90ff 90%, transparent), radial-gradient(circle 3px at 50% 7%, #ff7a3d 90%, transparent), radial-gradient(circle 4px at 62% 56%, #ffd400 90%, transparent); }
 .pr-hj-device { position: absolute; z-index: 2; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
 .pr-hj-phone { width: var(--pw); aspect-ratio: 0.4796; padding: calc(var(--pw) * 0.034); border-radius: calc(var(--pw) * 0.18); background: linear-gradient(150deg, #4a4160, #130d22 55%); box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 0 0 3px rgba(0, 0, 0, 0.35); transform: rotate(var(--r, 0deg)); }
@@ -207,14 +207,14 @@
 .pr-hj-laptop-screen img { display: block; width: 100%; height: auto; border-radius: 1cqw 1cqw 0 0; }
 .pr-hj-laptop-base { display: block; height: 2.6cqw; margin-inline: -3.2cqw; border-radius: 0 0 3cqw 3cqw; background: linear-gradient(#d4cce2, #8b829f); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.7); }
 /* mobile : deux grands smartphones (accueil + catalogue), cadrés dans la carte */
-.pr-hj-phone-home { --pw: 36cqw; --r: -4deg; inset-inline-start: 11cqw; top: 18cqw; }
-.pr-hj-phone-products { --pw: 36cqw; --r: 4deg; inset-inline-end: 11cqw; top: 28cqw; }
+.pr-hj-phone-home { --pw: 34cqw; --r: -4deg; inset-inline-start: 12cqw; top: 17cqw; }
+.pr-hj-phone-products { --pw: 34cqw; --r: 4deg; inset-inline-end: 12cqw; top: 26cqw; }
 .pr-hj-phone-dates { display: none; }
 .pr-hj-badge-media { z-index: 4; }
 .pr-hj-badge-copy { display: none; }
-.pr-hj-copy { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 22px; }
+.pr-hj-copy { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 20px; }
 .pr-hj-title { margin: 0; }
-.pr-hj-desc { margin: 0; color: #e6dcf5; font-size: 16px; font-weight: 500; line-height: 1.55; }
+.pr-hj-desc { margin: 0; color: #e6dcf5; font-size: 15.5px; font-weight: 500; line-height: 1.5; }
 .pr-hj-btn { align-self: stretch; margin-top: 6px; }
 .pr-js .pr-hj-stage.rv { opacity: 1; transform: none; transition: none; }
 .pr-js .pr-hj-device { opacity: 0; transform: translateY(28px) rotate(var(--r, 0deg)); transition-delay: var(--d, 0s); }
@@ -432,8 +432,10 @@
 
 /* Mobile étroit */
 @media (max-width: 759px) {
-  .pr-track { align-items: flex-start; }
-  .pr-track .pr-work { height: auto; }
+  /* toutes les cartes du carrousel ont la même hauteur : le visuel des cartes courtes s'agrandit, aucun vide en dessous */
+  .pr-track { align-items: stretch; }
+  .pr-track .pr-work { height: 100%; }
+  .pr-work:not(.pr-work-showcase) .pr-work-media { flex: 1 1 auto; aspect-ratio: auto; min-height: 250px; }
   .pr-root .wa-bubble { display: none; }
   .pr-eyebrow { letter-spacing: 0.18em; }
   .pr-brand-mark { width: 38px; height: 38px; border-radius: 11px; }
