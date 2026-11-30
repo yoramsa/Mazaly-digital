@@ -15,7 +15,8 @@ export function useCarousel(dir) {
     const track = trackRef.current;
     if (!track || !track.firstElementChild) return;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const cardStep = track.firstElementChild.getBoundingClientRect().width + gap;
+    // la dernière carte est toujours de largeur standard (la première peut être une carte large)
+    const cardStep = track.lastElementChild.getBoundingClientRect().width + gap;
     const padding = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
     const visible = track.clientWidth - padding;
     const perPage = Math.max(1, Math.floor((visible + gap) / cardStep + 0.05));

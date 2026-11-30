@@ -38,6 +38,48 @@ function WorkMedia({ item, sizes, priority }) {
   );
 }
 
+// Carte de réalisation avec de vraies captures du site client dans des mockups (ordinateur + smartphones).
+function ShowcaseCard({ item, a11y }) {
+  const { laptop, home, products, dates } = item.devices;
+  return (
+    <article className="pr-work pr-work-showcase">
+      <div className="pr-hj-stage rv">
+        <div className="pr-hj-device pr-hj-laptop">
+          <div className="pr-hj-laptop-screen">
+            <Image src={laptop.src} alt={laptop.alt} width={laptop.width} height={laptop.height} sizes="(min-width: 760px) 420px, 1px" />
+          </div>
+          <span className="pr-hj-laptop-base" aria-hidden="true"></span>
+        </div>
+        <div className="pr-hj-device pr-hj-phone pr-hj-phone-home">
+          <div className="pr-hj-phone-screen">
+            <Image src={home.src} alt={home.alt} width={home.width} height={home.height} sizes="(max-width: 759px) 34vw, 1px" />
+          </div>
+        </div>
+        <div className="pr-hj-device pr-hj-phone pr-hj-phone-products">
+          <div className="pr-hj-phone-screen">
+            <Image src={products.src} alt={products.alt} width={products.width} height={products.height} sizes="(max-width: 759px) 34vw, 140px" />
+          </div>
+        </div>
+        <div className="pr-hj-device pr-hj-phone pr-hj-phone-dates">
+          <div className="pr-hj-phone-screen">
+            <Image src={dates.src} alt={dates.alt} width={dates.width} height={dates.height} sizes="(min-width: 760px) 140px, 1px" />
+          </div>
+        </div>
+        <span className="pr-work-badge pr-hj-badge-media">{item.category}</span>
+      </div>
+      <div className="pr-hj-copy">
+        <span className="pr-work-badge pr-hj-badge-copy">{item.category}</span>
+        <h3 className="pr-work-title pr-hj-title">{item.name}</h3>
+        <p className="pr-hj-desc">{item.desc}</p>
+        <a className="pr-btn pr-btn-primary pr-hj-btn" href={item.url} target="_blank" rel="noopener noreferrer">
+          {item.cta} <ArrowUpRight className="pr-btn-icon" />
+          <span className="pr-sr">{a11y.newTab}</span>
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export default function SiteCreations({ content, a11y, dir }) {
   const [openItem, setOpenItem] = useState(null);
   const { trackRef, pages, page, goTo } = useCarousel(dir);
@@ -57,12 +99,19 @@ export default function SiteCreations({ content, a11y, dir }) {
       <div className="pr-wrap pr-wrap-bleed">
         <ul className="pr-track" ref={trackRef} aria-label={content.title}>
           {content.items.map((item, i) => {
+            if (item.showcase) {
+              return (
+                <li className="pr-slide pr-slide-wide" key={item.id}>
+                  <ShowcaseCard item={item} a11y={a11y} />
+                </li>
+              );
+            }
             const clickable = !!item.vitrine;
             const open = () => setOpenItem(item.vitrine);
             return (
               <li className="pr-slide" key={item.id}>
                 <article
-                  className={`pr-work${item.flagship ? " pr-work-flagship" : ""}${clickable ? " pr-work-clickable" : ""}`}
+                  className={`pr-work${item.flagship ? " pr-work-flagship" : ""}${clickable ? " pr-work-clickable" : ""}${item.url ? " pr-work-linked" : ""}`}
                   {...(clickable
                     ? {
                         role: "button",
@@ -79,10 +128,19 @@ export default function SiteCreations({ content, a11y, dir }) {
                 >
                   <WorkMedia item={item} priority={i < 3} sizes="(max-width: 759px) 86vw, (max-width: 1023px) 46vw, 400px" />
                   <div className="pr-work-body">
-                    <h3 className="pr-work-title">{item.name}</h3>
+                    <h3 className="pr-work-title">
+                      {item.url ? (
+                        <a className="pr-work-stretch" href={item.url} target="_blank" rel="noopener noreferrer">
+                          {item.name}
+                          <span className="pr-sr">{a11y.newTab}</span>
+                        </a>
+                      ) : (
+                        item.name
+                      )}
+                    </h3>
                     <p className="pr-work-sub">
                       {item.sub}
-                      {clickable && <ArrowUpRight className="pr-work-arrow" />}
+                      {(clickable || item.url) && <ArrowUpRight className="pr-work-arrow" />}
                     </p>
                   </div>
                 </article>
