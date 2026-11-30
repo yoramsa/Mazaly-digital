@@ -111,7 +111,7 @@ export default function SiteCreations({ content, a11y, dir }) {
             return (
               <li className="pr-slide" key={item.id}>
                 <article
-                  className={`pr-work${item.flagship ? " pr-work-flagship" : ""}${clickable ? " pr-work-clickable" : ""}${item.url ? " pr-work-linked" : ""}`}
+                  className={`pr-work${item.flagship ? " pr-work-flagship" : ""}${item.light ? " pr-work-light" : ""}${clickable ? " pr-work-clickable" : ""}${item.url ? " pr-work-linked" : ""}`}
                   {...(clickable
                     ? {
                         role: "button",
