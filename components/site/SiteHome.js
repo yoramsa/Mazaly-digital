@@ -15,17 +15,21 @@ const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepa
 const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
-// Positions (en % de l'image du M) des petites étoiles et des reflets de l'anneau : ils scintillent
-// par-dessus l'image sans la déformer ; l'anneau, intégré au PNG, ne peut pas tourner séparément.
-const HERO_TWINKLES = [
-  { x: 41.9, y: 10.3, size: 6.2, tone: "gold" },
-  { x: 46.4, y: 16.4, size: 4.6, tone: "lilac" },
-  { x: 14.2, y: 40.2, size: 6.2, tone: "gold" },
-  { x: 84.3, y: 29.4, size: 6.2, tone: "gold" },
-  { x: 90.7, y: 58.6, size: 4.6, tone: "lilac" },
-  { x: 20.0, y: 70.0, size: 3.6, tone: "white" },
-  { x: 56.7, y: 60.9, size: 4.0, tone: "white" },
-  { x: 79.7, y: 46.3, size: 3.6, tone: "white" },
+// Étoiles (positions en % du cadre du M) : elles scintillent par-dessus l'image sans la déformer.
+// Les reflets de l'anneau vivent dans la couche de l'anneau et suivent donc son orbite.
+const HERO_STARS = [
+  { x: 40.5, y: 7.5, size: 5.6, tone: "gold" },
+  { x: 46.8, y: 13.2, size: 3.8, tone: "lilac" },
+  { x: 6.2, y: 35.5, size: 5.6, tone: "gold" },
+  { x: 94.2, y: 15.5, size: 4.4, tone: "lilac" },
+  { x: 95.4, y: 72.5, size: 5.2, tone: "gold" },
+  { x: 58.5, y: 93.5, size: 3.6, tone: "lilac" },
+];
+const RING_GLINTS = [
+  { x: 51.8, y: 81.8, size: 4.4, tone: "white" },
+  { x: 93.2, y: 55.0, size: 4.4, tone: "white" },
+  { x: 8.9, y: 68.8, size: 3.6, tone: "white" },
+  { x: 75.5, y: 12.0, size: 3.6, tone: "white" },
 ];
 const TWINKLE_COLORS = { gold: "#ffd9a0", lilac: "#eadcff", white: "#ffffff" };
 
@@ -62,8 +66,14 @@ export default function SiteHome({ lang, fontClass }) {
             <div className="pr-hero-visual" id="stage" aria-hidden="true">
               <div className="pr-hero-float">
                 <div className="pr-hero-tilt" id="tilt">
-                  <Image src="/images/refonte/hero-m.webp" alt="" width={1477} height={958} priority sizes="(max-width: 899px) 80vw, 640px" />
-                  {HERO_TWINKLES.map((star, i) => (
+                  <Image className="pr-hero-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
+                  <span className="pr-hero-ring">
+                    <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
+                    {RING_GLINTS.map((star, i) => (
+                      <Twinkle star={star} index={i + HERO_STARS.length} key={`r${i}`} />
+                    ))}
+                  </span>
+                  {HERO_STARS.map((star, i) => (
                     <Twinkle star={star} index={i} key={i} />
                   ))}
                 </div>
