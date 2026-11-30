@@ -169,6 +169,7 @@
 .pr-card-digital { background: linear-gradient(150deg, #fbf3fb 0%, #f2e0fc 62%, #ead0fd 100%); }
 .pr-card-creation { background: linear-gradient(150deg, #fef5f3 0%, #fcdfd8 62%, #f6c2c0 100%); }
 .pr-card-experiences { background: linear-gradient(150deg, #f5eefe 0%, #e9d8fe 60%, #ddb1fe 100%); }
+.pr-card-video { background: linear-gradient(150deg, #fdf2f8 0%, #f9d9ee 60%, #efb6e6 100%); }
 .pr-card-art { padding: 14px 12px 0; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .pr-card-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(90, 30, 160, 0.3)); }
 .pr-card-body { padding: 4px 24px 0; }
@@ -411,7 +412,7 @@
   .pr-hero-title { max-width: none; font-size: clamp(52px, 6.2vw, 92px); }
   .pr-hero-lead { font-size: clamp(17px, 1.35vw, 19px); }
 
-  .pr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); overflow: visible; scroll-snap-type: none; }
+  .pr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); overflow: visible; scroll-snap-type: none; }
   .pr-cards .pr-slide { flex: none; }
   .pr-card { min-height: 360px; padding: 30px 28px 26px; }
   .pr-card-art { position: absolute; z-index: -1; inset-inline-end: 6px; bottom: 4px; width: 62%; padding: 0; }
@@ -435,6 +436,12 @@
   .pr-banner-art { margin-block: -20px; transform: rotate(-5deg); }
   [dir="rtl"] .pr-banner-art { transform: rotate(5deg) scaleX(-1); }
   .pr-banner-title { font-size: clamp(22px, 2.3vw, 30px); }
+}
+
+@media (min-width: 1240px) {
+  .pr-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pr-card { min-height: 420px; padding: 28px 22px 24px; }
+  .pr-card-title { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.12; }
 }
 
 /* Tablette portrait : le M reste entièrement visible et le texte garde sa propre colonne */

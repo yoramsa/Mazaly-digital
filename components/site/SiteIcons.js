@@ -85,6 +85,15 @@ export function Gamepad({ className = "" }) {
   );
 }
 
+export function Video({ className = "" }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" {...stroke} strokeWidth="2" aria-hidden="true">
+      <rect x="4" y="8" width="17" height="16" rx="3" />
+      <path d="M21 14.5l7-4v11l-7-4" />
+    </svg>
+  );
+}
+
 export function Bulb({ className = "" }) {
   return (
     <svg className={className} viewBox="0 0 32 32" {...stroke} strokeWidth="2" aria-hidden="true">

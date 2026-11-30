@@ -6,12 +6,12 @@ import ContactForm from "@/components/ContactForm";
 import SiteShell from "@/components/site/SiteShell";
 import SiteCreations from "@/components/site/SiteCreations";
 import { CarouselNav, useCarousel } from "@/components/site/Carousel";
-import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Bulb, Bars } from "@/components/site/SiteIcons";
+import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Video, Bulb, Bars } from "@/components/site/SiteIcons";
 import { homePath, siteContent, shellContent } from "@/lib/content.site";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
-const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepad };
+const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepad, video: Video };
 const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
@@ -139,7 +139,7 @@ export default function SiteHome({ lang, fontClass }) {
                         <h3 className="pr-card-title">{item.title}</h3>
                         <p className="pr-card-text">{item.text}</p>
                       </div>
-                      <a className="pr-card-go" href="#contact" aria-label={`${t.universes.cta} — ${item.title}`}>
+                      <a className="pr-card-go" href={item.message ? waLink(item.message) : "#contact"} aria-label={`${t.universes.cta} — ${item.title}`}>
                         <ArrowRight />
                       </a>
                     </article>
