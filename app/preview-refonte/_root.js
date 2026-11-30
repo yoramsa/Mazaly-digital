@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Heebo } from "next/font/google";
+import { Plus_Jakarta_Sans, Heebo, Karantina } from "next/font/google";
 import "../globals.css";
 import "./preview.css";
 
@@ -13,6 +13,13 @@ const heebo = Heebo({
   subsets: ["hebrew", "latin"],
   weight: ["400", "500", "700", "800"],
   variable: "--font-heebo",
+  display: "swap",
+});
+
+const karantina = Karantina({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-karantina",
   display: "swap",
 });
 
@@ -37,7 +44,7 @@ export function PreviewHtml({ lang, dir, children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body className={`${jakarta.variable} ${heebo.variable}`}>{children}</body>
+      <body className={`${jakarta.variable} ${heebo.variable} ${karantina.variable}`}>{children}</body>
     </html>
   );
 }

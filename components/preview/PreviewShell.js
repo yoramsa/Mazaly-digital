@@ -3,28 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PreviewEffects from "@/components/preview/PreviewEffects";
+import PreviewDock from "@/components/preview/PreviewDock";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import { ArrowUpRight, Chevron, Burger, Close } from "@/components/preview/PreviewIcons";
 import { waLink } from "@/lib/site";
-
-const SECTION_IDS = ["accueil", "univers", "creations", "approche", "contact"];
-
-function useActiveSection(enabled) {
-  const [active, setActive] = useState(SECTION_IDS[0]);
-  useEffect(() => {
-    if (!enabled || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, [enabled]);
-  return active;
-}
 
 // Le bouton WhatsApp flottant s'efface quand une zone marquée data-wa-hide est visible
 // (formulaire, bannière de contact, pied de page) pour ne jamais recouvrir de contenu utile.
@@ -74,7 +56,7 @@ export default function PreviewShell({ lang, shell, homeHref, switchHref, varian
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
-  const active = useActiveSection(variant === "home");
+  const dockItems = shell.nav.map((item, i) => ({ id: item.id, num: String(i + 1).padStart(2, "0"), label: item.label, short: item.label }));
   const inQuietZone = useHideFloatingButton();
   const scrolledAway = useScrollAway();
   const waHidden = inQuietZone || scrolledAway;
@@ -120,13 +102,7 @@ export default function PreviewShell({ lang, shell, homeHref, switchHref, varian
             <span className="pr-brand-name" dir="ltr">MAZALY<br />DIGITAL</span>
           </a>
 
-          <nav className="pr-nav" aria-label={shell.a11y.nav}>
-            {shell.nav.map((item, i) => (
-              <a className={`pr-nav-link${active === item.id ? " is-active" : ""}`} href={sectionHref(item.id)} key={item.id}>
-                <span className="pr-nav-num">{String(i + 1).padStart(2, "0")}</span> {item.label}
-              </a>
-            ))}
-          </nav>
+          <PreviewDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} />
 
           <div className="pr-header-tools">
             <div className="pr-lang" ref={langRef}>
