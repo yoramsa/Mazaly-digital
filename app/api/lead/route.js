@@ -70,30 +70,35 @@ export async function POST(req) {
     .filter(Boolean)
     .join("\n");
 
-  if (apiKey && to) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to,
-          reply_to: email,
-          subject: `Nouvelle demande Mazaly Digital : ${name}${company ? ` (${company})` : ""}`,
-          text: summary,
-        }),
-      });
-      if (!res.ok) {
-        console.error("resend_failed", res.status, await res.text());
-      }
-    } catch (err) {
-      console.error("resend_error", err);
+  // Le visiteur ne doit voir « envoyé » que si l'e-mail est réellement parti : sinon le formulaire
+  // affiche son message d'erreur avec le lien WhatsApp, et la demande reste dans les logs.
+  if (!apiKey || !to) {
+    console.error("NEW_LEAD (e-mail non configuré : RESEND_API_KEY / LEAD_TO_EMAIL manquant):\n" + summary);
+    return Response.json({ ok: false, error: "email_not_configured" }, { status: 503 });
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        reply_to: email,
+        subject: `Nouvelle demande Mazaly Digital : ${name}${company ? ` (${company})` : ""}`,
+        text: summary,
+      }),
+    });
+    if (!res.ok) {
+      console.error("resend_failed", res.status, await res.text(), "\nLEAD:\n" + summary);
+      return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
     }
-  } else {
-    console.log("NEW_LEAD (email not configured):\n" + summary);
+  } catch (err) {
+    console.error("resend_error", err, "\nLEAD:\n" + summary);
+    return Response.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
 
   return Response.json({ ok: true });
