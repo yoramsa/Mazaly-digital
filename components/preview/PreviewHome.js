@@ -35,7 +35,7 @@ export default function PreviewHome({ lang }) {
             <div className="pr-hero-visual" id="stage" aria-hidden="true">
               <div className="pr-hero-float">
                 <div className="pr-hero-tilt" id="tilt">
-                  <Image src="/images/refonte/hero-m.webp" alt="" width={940} height={720} priority sizes="(max-width: 899px) 76vw, 560px" />
+                  <Image src="/images/refonte/hero-m.webp" alt="" width={1477} height={958} priority sizes="(max-width: 899px) 80vw, 640px" />
                 </div>
               </div>
             </div>
@@ -86,7 +86,7 @@ export default function PreviewHome({ lang }) {
                   <li className="pr-slide" key={item.id}>
                     <article className={`pr-card pr-card-${item.id} rv`} style={delay(i)}>
                       <div className="pr-card-art">
-                        <Image src={item.image} alt="" width={488} height={266} sizes="(max-width: 899px) 80vw, 300px" />
+                        <Image src={item.image} alt="" width={item.w} height={item.h} sizes="(max-width: 899px) 80vw, 340px" />
                       </div>
                       <div className="pr-card-body">
                         <Icon className="pr-card-icon" />
@@ -140,8 +140,8 @@ export default function PreviewHome({ lang }) {
         <section className="pr-contact" id="contact">
           <div className="pr-wrap">
             <div className="pr-banner-card rv" data-wa-hide>
-              <Image className="pr-banner-art pr-only-desktop" src="/images/refonte/contact-ribbon.webp" alt="" width={284} height={296} />
-              <Image className="pr-banner-art pr-banner-rocket pr-only-mobile" src="/images/refonte/contact-rocket.webp" alt="" width={196} height={210} />
+              <Image className="pr-banner-art pr-only-desktop" src="/images/refonte/contact-ribbon.webp" alt="" width={800} height={365} />
+              <Image className="pr-banner-art pr-banner-rocket pr-only-mobile" src="/images/refonte/contact-rocket.webp" alt="" width={560} height={560} />
               <div className="pr-banner-copy">
                 <h2 className="pr-banner-title">
                   <span>{t.contact.titleLine1}</span> <span>{t.contact.titleLine2}</span>
