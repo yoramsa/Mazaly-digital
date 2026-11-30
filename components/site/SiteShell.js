@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import PreviewEffects from "@/components/preview/PreviewEffects";
-import PreviewDock from "@/components/preview/PreviewDock";
+import SiteEffects from "@/components/site/SiteEffects";
+import SiteDock from "@/components/site/SiteDock";
 import WhatsappFloat from "@/components/WhatsappFloat";
-import { ArrowUpRight, Chevron, Burger, Close } from "@/components/preview/PreviewIcons";
+import { ArrowUpRight, Chevron, Burger, Close } from "@/components/site/SiteIcons";
 import { waLink } from "@/lib/site";
 
 // Le bouton WhatsApp flottant s'efface quand une zone marquée data-wa-hide est visible
@@ -52,7 +52,11 @@ function useScrollAway() {
   return away;
 }
 
-export default function PreviewShell({ lang, shell, homeHref, switchHref, variant = "home", children }) {
+// Marque le document "JS actif" avant le premier rendu du contenu qui suit : les révélations au
+// scroll ne masquent donc rien si le script ne s'exécute pas.
+const jsFlag = "document.documentElement.classList.add('pr-js')";
+
+export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass = "", variant = "home", children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
@@ -86,14 +90,10 @@ export default function PreviewShell({ lang, shell, homeHref, switchHref, varian
   }, []);
 
   return (
-    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""}`}>
-      <PreviewEffects />
+    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""} ${fontClass}`}>
+      <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      <SiteEffects />
       <WhatsappFloat lang={lang} message={shell.whatsappMessage} />
-
-      <div className="pr-bar" role="note">
-        <span>{shell.previewPill.label}</span>
-        <a href={shell.previewPill.backHref}>{shell.previewPill.back}</a>
-      </div>
 
       <header className="pr-header">
         <div className="pr-wrap pr-header-in">
@@ -102,7 +102,7 @@ export default function PreviewShell({ lang, shell, homeHref, switchHref, varian
             <span className="pr-brand-name" dir="ltr">MAZALY<br />DIGITAL</span>
           </a>
 
-          <PreviewDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} />
+          <SiteDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} />
 
           <div className="pr-header-tools">
             <div className="pr-lang" ref={langRef}>

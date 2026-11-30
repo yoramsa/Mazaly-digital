@@ -33,8 +33,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/plus", destination: "/#plans", permanent: true },
-      { source: "/fr/plus", destination: "/fr#plans", permanent: true },
+      { source: "/plus", destination: "/#contact", permanent: true },
+      { source: "/fr/plus", destination: "/fr#contact", permanent: true },
+      // anciennes adresses de la prévisualisation de la refonte
+      { source: "/preview-refonte", destination: "/fr", permanent: false },
+      { source: "/preview-refonte/he", destination: "/", permanent: false },
+      { source: "/preview-refonte/legal/:slug", destination: "/fr/legal/:slug", permanent: false },
+      { source: "/preview-refonte/he/legal/:slug", destination: "/legal/:slug", permanent: false },
     ];
   },
 };

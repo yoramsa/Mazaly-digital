@@ -1,5 +1,4 @@
-/* --- pr: refonte V2 "studio créatif lumineux" — preview isolée (/preview-refonte) ---
-   Tout est préfixé .pr- ou limité à .pr-root : rien ne fuit vers le site actuel. */
+/* --- pr: design "studio créatif lumineux" du site. Tout est préfixé .pr- ou limité à .pr-root. --- */
 
 .pr-root {
   --pr-bg: #faf8f5;
@@ -39,10 +38,6 @@
 
 .pr-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--pr-gutter); }
 .pr-wrap-bleed { padding-inline: 0; }
-
-/* ---------- Bandeau d'aperçu (hors flux sticky, ne recouvre rien) ---------- */
-.pr-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; padding: 4px 14px; background: #1c0d38; color: #efe3ff; font-size: 13px; font-weight: 600; text-align: center; }
-.pr-bar a { display: inline-flex; align-items: center; min-height: 32px; color: #e0c4ff; text-underline-offset: 3px; }
 
 /* ---------- Header ---------- */
 .pr-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; }

@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 
-// Effets légers de la preview : révélation au scroll, inclinaison 3D du logo (souris uniquement)
+// Effets légers du site : révélation au scroll, inclinaison 3D du logo (souris uniquement)
 // et étincelles du hero. Tout est coupé avec prefers-reduced-motion ; aucune boucle JS en continu.
-export default function PreviewEffects() {
+export default function SiteEffects() {
   useEffect(() => {
     const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const finePointer = !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;

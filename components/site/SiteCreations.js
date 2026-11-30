@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import VitrineModal from "@/components/VitrineModal";
 import { effectById } from "@/components/vitrine-effects";
-import { CarouselNav, useCarousel } from "@/components/preview/Carousel";
-import { ArrowRight, ArrowUpRight } from "@/components/preview/PreviewIcons";
+import { CarouselNav, useCarousel } from "@/components/site/Carousel";
+import { ArrowRight, ArrowUpRight } from "@/components/site/SiteIcons";
 
 // Réutilise les vrais effets du portfolio (vidéos, canvas) : montés seulement quand la carte est
 // visible, démontés quand elle sort de l'écran, et jamais si l'utilisateur limite les animations
@@ -38,7 +38,7 @@ function WorkMedia({ item, sizes, priority }) {
   );
 }
 
-export default function PreviewCreations({ content, a11y, dir }) {
+export default function SiteCreations({ content, a11y, dir }) {
   const [openItem, setOpenItem] = useState(null);
   const { trackRef, pages, page, goTo } = useCarousel(dir);
 
@@ -47,12 +47,9 @@ export default function PreviewCreations({ content, a11y, dir }) {
       <div className="pr-wrap">
         <div className="pr-head rv">
           <h2 className="pr-h2 pr-h2-light">{content.title}</h2>
-          <a className="pr-aside pr-aside-light pr-only-desktop" href={content.seeAllHref}>
+          <a className="pr-aside pr-aside-light pr-only-desktop" href="#contact">
             <span>{content.aside}</span>
             <ArrowRight className="pr-aside-arrow" />
-          </a>
-          <a className="pr-seeall pr-only-mobile" href={content.seeAllHref}>
-            {content.seeAll} <ArrowRight className="pr-seeall-arrow" />
           </a>
         </div>
       </div>

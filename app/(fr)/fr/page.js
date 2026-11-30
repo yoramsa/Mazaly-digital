@@ -1,33 +1,9 @@
-import { Karantina, Heebo } from "next/font/google";
-import Image from "next/image";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Vitrines from "@/components/Vitrines";
-import Services from "@/components/Services";
-import WhyUs from "@/components/WhyUs";
-import Process from "@/components/Process";
-import Plans from "@/components/Plans";
-import Contact from "@/components/Contact";
-import WhatsappFloat from "@/components/WhatsappFloat";
-import SiteNav from "@/components/SiteNav";
-import { nav, navItems, brand, hero, marquee, vitrinesSection, services, servicesSection, whyUs, process, plans, contact, footer } from "@/lib/content.fr";
-import { waLink, siteUrl } from "@/lib/site";
+import SiteHome from "@/components/site/SiteHome";
+import { fontClass } from "@/components/site/fonts";
+import { siteContent } from "@/lib/content.site";
+import { siteUrl } from "@/lib/site";
 
-export const viewport = { themeColor: "#07050d" };
-
-const karantina = Karantina({
-  subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-karantina",
-  display: "swap",
-});
-
-const heebo = Heebo({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
-  variable: "--font-heebo",
-  display: "swap",
-});
+export const viewport = { themeColor: "#faf8f5" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,70 +14,22 @@ const jsonLd = {
     },
     {
       "@type": "ItemList",
-      itemListElement: services.map((s, i) => ({
+      itemListElement: siteContent.fr.universes.items.map((u, i) => ({
         "@type": "Service",
         position: i + 1,
-        name: s.title,
-        description: s.text,
+        name: u.title,
+        description: u.text,
         provider: { "@id": `${siteUrl}/#organization` },
       })),
     },
   ],
 };
 
-export default function HomeFr() {
+export default function HomeFR() {
   return (
-    <div className={`mz-page ${karantina.variable} ${heebo.variable}`} id="page">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <WhatsappFloat lang="fr" />
-
-      <header className="mz-header">
-        <div className="mz-header-in">
-          <a className="mz-brand" href="#top" aria-label="Mazaly Digital">
-            <span className="mz-brand-badge">
-              <Image src="/logo-mark.png" alt="" width={40} height={40} />
-            </span>
-            <span className="mz-brand-name">{brand.name}<span className="mz-brand-sub"> {brand.sub}</span></span>
-          </a>
-          <SiteNav items={navItems} label={nav.label} />
-          <div className="mz-header-actions">
-            <a className="mz-lang-switch" href="/" hrefLang="he" lang="he" aria-label="עבור לעברית">HE</a>
-            <a className="mz-ghost mz-nav-cta" href={waLink(hero.ctaPrimaryMessage)}>{nav.whatsapp}</a>
-          </div>
-        </div>
-      </header>
-
-      <main>
-        <Hero content={hero} waHref={waLink(hero.ctaPrimaryMessage)} secondaryHref="#vitrines" heroImageSrc="/images/vitrines/img01.webp" />
-
-        <section className="mz-marquee-section" aria-label="Expertises">
-          <Marquee items={marquee} />
-        </section>
-
-        <Services content={servicesSection} items={services} />
-
-        <Vitrines content={vitrinesSection} waHref={waLink(vitrinesSection.next.message)} />
-
-        <WhyUs content={whyUs} />
-
-        <Process content={process} />
-
-        <Plans content={plans} />
-
-        <Contact content={contact} waHref={waLink(contact.message)} lang="fr" page="/fr" />
-      </main>
-
-      <footer className="mz-footer">
-        <div className="mz-footer-in">
-          <span>© 2026 Mazaly Digital</span>
-          <span>{footer.tagline}</span>
-        </div>
-        <nav className="mz-footer-legal" aria-label="Informations légales">
-          {Object.values(footer.legal).map((item) => (
-            <a className="mz-footer-link" href={item.href} key={item.href}>{item.label}</a>
-          ))}
-        </nav>
-      </footer>
-    </div>
+      <SiteHome lang="fr" fontClass={fontClass} />
+    </>
   );
 }

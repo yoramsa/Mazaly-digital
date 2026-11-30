@@ -3,11 +3,11 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
-import PreviewShell from "@/components/preview/PreviewShell";
-import PreviewCreations from "@/components/preview/PreviewCreations";
-import { CarouselNav, useCarousel } from "@/components/preview/Carousel";
-import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Bulb, Bars } from "@/components/preview/PreviewIcons";
-import { homePath, previewContent, shellContent } from "@/lib/content.preview";
+import SiteShell from "@/components/site/SiteShell";
+import SiteCreations from "@/components/site/SiteCreations";
+import { CarouselNav, useCarousel } from "@/components/site/Carousel";
+import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Bulb, Bars } from "@/components/site/SiteIcons";
+import { homePath, siteContent, shellContent } from "@/lib/content.site";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
@@ -15,8 +15,8 @@ const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepa
 const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
-export default function PreviewHome({ lang }) {
-  const t = previewContent[lang];
+export default function SiteHome({ lang, fontClass }) {
+  const t = siteContent[lang];
   const shell = shellContent(lang);
   const [formOpen, setFormOpen] = useState(false);
   const formRef = useRef(null);
@@ -27,7 +27,7 @@ export default function PreviewHome({ lang }) {
   }, [formOpen]);
 
   return (
-    <PreviewShell lang={lang} shell={shell} homeHref={homePath[lang]} switchHref={homePath} variant="home">
+    <SiteShell lang={lang} shell={shell} homeHref={homePath[lang]} switchHref={homePath} fontClass={fontClass} variant="home">
       <main>
         <section className="pr-hero" id="accueil">
           <div className="sparkles" id="sparkles" aria-hidden="true"></div>
@@ -107,7 +107,7 @@ export default function PreviewHome({ lang }) {
           </div>
         </section>
 
-        <PreviewCreations content={t.creations} a11y={t.a11y} dir={t.dir} />
+        <SiteCreations content={t.creations} a11y={t.a11y} dir={t.dir} />
 
         <section className="pr-approach" id="approche">
           <div className="pr-wrap pr-approach-grid">
@@ -177,6 +177,6 @@ export default function PreviewHome({ lang }) {
           </div>
         </section>
       </main>
-    </PreviewShell>
+    </SiteShell>
   );
 }

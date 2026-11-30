@@ -1,4 +1,5 @@
 import "../globals.css";
+import "../site.css";
 import { siteUrl, contactEmail, googleSiteVerification } from "@/lib/site";
 
 const title = "Création de sites internet & IA en Israël | Mazaly Digital";
@@ -78,7 +79,7 @@ const jsonLd = {
 
 export default function FrRootLayout({ children }) {
   return (
-    <html lang="fr" dir="ltr">
+    <html lang="fr" dir="ltr" suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>

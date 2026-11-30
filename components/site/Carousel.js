@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "@/components/preview/PreviewIcons";
+import { ArrowLeft, ArrowRight } from "@/components/site/SiteIcons";
 
 // Carrousel à défilement natif (scroll-snap) : le doigt gère le swipe, le hook ne fait que
 // mesurer la page courante et piloter flèches/points. Fonctionne en LTR et en RTL.

@@ -1,4 +1,5 @@
 import "../globals.css";
+import "../site.css";
 import { siteUrl, contactEmail, googleSiteVerification } from "@/lib/site";
 
 const title = "בניית אתרים ופתרונות AI לעסקים | מזלי דיגיטל";
@@ -78,7 +79,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="he" dir="rtl">
+    <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
