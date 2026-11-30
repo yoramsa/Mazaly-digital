@@ -39,7 +39,7 @@ export default function SiteEffects() {
           const r = stage.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width - 0.5;
           const py = (e.clientY - r.top) / r.height - 0.5;
-          tilt.style.transform = `rotateY(${(px * -14).toFixed(2)}deg) rotateX(${(py * 10).toFixed(2)}deg)`;
+          tilt.style.transform = `rotateY(${(px * -3).toFixed(2)}deg) rotateX(${(py * 3).toFixed(2)}deg)`;
         });
       };
       const onLeave = () => {
@@ -54,6 +54,14 @@ export default function SiteEffects() {
         hero.removeEventListener("pointermove", onMove);
         hero.removeEventListener("pointerleave", onLeave);
       });
+    }
+
+    // Les animations du hero se mettent en pause quand il sort de l'écran (batterie, fluidité)
+    const heroEl = document.querySelector(".pr-hero");
+    if (heroEl && "IntersectionObserver" in window) {
+      const hio = new IntersectionObserver(([e]) => heroEl.classList.toggle("pr-paused", !e.isIntersecting), { threshold: 0 });
+      hio.observe(heroEl);
+      cleanups.push(() => hio.disconnect());
     }
 
     const sparkles = document.getElementById("sparkles");

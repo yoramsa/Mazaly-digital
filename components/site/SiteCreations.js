@@ -140,8 +140,13 @@ export default function SiteCreations({ content, a11y, dir }) {
                     </h3>
                     <p className="pr-work-sub">
                       {item.sub}
-                      {(clickable || item.url) && <ArrowUpRight className="pr-work-arrow" />}
+                      {clickable && <ArrowUpRight className="pr-work-arrow" />}
                     </p>
+                    {item.url && item.cta && (
+                      <span className="pr-work-cta" aria-hidden="true">
+                        {item.cta} <ArrowUpRight className="pr-btn-icon" />
+                      </span>
+                    )}
                   </div>
                 </article>
               </li>

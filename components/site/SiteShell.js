@@ -98,7 +98,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
       <header className="pr-header">
         <div className="pr-wrap pr-header-in">
           <a className="pr-brand" href={sectionHref("accueil")} aria-label={shell.a11y.home}>
-            <Image className="pr-brand-mark" src="/logo-mark.png" alt="" width={44} height={44} priority />
+            <Image className="pr-brand-mark" src="/logo-mark.png" alt="" width={44} height={44} priority unoptimized />
             <span className="pr-brand-name" dir="ltr">MAZALY<br />DIGITAL</span>
           </a>
 

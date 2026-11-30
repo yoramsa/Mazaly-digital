@@ -15,6 +15,33 @@ const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepa
 const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
+// Positions (en % de l'image du M) des petites étoiles et des reflets de l'anneau : ils scintillent
+// par-dessus l'image sans la déformer ; l'anneau, intégré au PNG, ne peut pas tourner séparément.
+const HERO_TWINKLES = [
+  { x: 41.9, y: 10.3, size: 6.2, tone: "gold" },
+  { x: 46.4, y: 16.4, size: 4.6, tone: "lilac" },
+  { x: 14.2, y: 40.2, size: 6.2, tone: "gold" },
+  { x: 84.3, y: 29.4, size: 6.2, tone: "gold" },
+  { x: 90.7, y: 58.6, size: 4.6, tone: "lilac" },
+  { x: 20.0, y: 70.0, size: 3.6, tone: "white" },
+  { x: 56.7, y: 60.9, size: 4.0, tone: "white" },
+  { x: 79.7, y: 46.3, size: 3.6, tone: "white" },
+];
+const TWINKLE_COLORS = { gold: "#ffd9a0", lilac: "#eadcff", white: "#ffffff" };
+
+function Twinkle({ star, index }) {
+  return (
+    <span
+      className="pr-twinkle"
+      style={{ left: `${star.x}%`, top: `${star.y}%`, width: `${star.size}%`, "--td": `${1.25 + index * 0.55}s`, "--tp": `${3.4 + (index % 3) * 0.8}s` }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 0c.8 8 4 11.2 12 12-8 .8-11.2 4-12 12-.8-8-4-11.2-12-12 8-.8 11.2-4 12-12Z" fill={TWINKLE_COLORS[star.tone]} />
+      </svg>
+    </span>
+  );
+}
+
 export default function SiteHome({ lang, fontClass }) {
   const t = siteContent[lang];
   const shell = shellContent(lang);
@@ -36,6 +63,9 @@ export default function SiteHome({ lang, fontClass }) {
               <div className="pr-hero-float">
                 <div className="pr-hero-tilt" id="tilt">
                   <Image src="/images/refonte/hero-m.webp" alt="" width={1477} height={958} priority sizes="(max-width: 899px) 80vw, 640px" />
+                  {HERO_TWINKLES.map((star, i) => (
+                    <Twinkle star={star} index={i} key={i} />
+                  ))}
                 </div>
               </div>
             </div>
@@ -45,11 +75,11 @@ export default function SiteHome({ lang, fontClass }) {
                 {t.hero.titleStart} <span className="pr-accent">{t.hero.titleAccent}</span>
               </h1>
               <p className="pr-hero-lead pr-in pr-in-3">{t.hero.lead}</p>
-              <div className="pr-hero-actions pr-in pr-in-4">
-                <a className="pr-btn pr-btn-primary" href={waLink(t.hero.ctaPrimaryMessage)}>
+              <div className="pr-hero-actions">
+                <a className="pr-btn pr-btn-primary pr-in pr-in-4" href={waLink(t.hero.ctaPrimaryMessage)}>
                   {t.hero.ctaPrimary} <ArrowUpRight className="pr-btn-icon" />
                 </a>
-                <a className="pr-play" href="#creations">
+                <a className="pr-play pr-in pr-in-5" href="#creations">
                   <span className="pr-play-circle"><Play /></span>
                   {t.hero.ctaSecondary}
                 </a>
