@@ -15,6 +15,18 @@ const UNIVERSE_ICONS = { digital: Monitor, creation: Layers, experiences: Gamepa
 const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
+const SHOWCASE = {
+  fr: {
+    kicker: "Réalisation · Invitation digitale",
+    title: "Une invitation de Bar Mitsva qui s'ouvre comme une vraie enveloppe",
+    text: "Animation d'ouverture, version française et hébraïque, confirmation de présence en ligne et suivi des réponses en temps réel.",
+    tags: ["Enveloppe animée", "FR / עברית", "RSVP en ligne", "Suivi des invités"],
+    cta: "Voir l'invitation",
+    href: "https://david-sebag-bm.vercel.app/fr?demo=1",
+    alt: "Carte d'invitation de Bar Mitsva réalisée par Mazaly Digital",
+  },
+};
+
 // Étoiles (positions en % du cadre du M) : elles scintillent par-dessus l'image sans la déformer.
 const HERO_STARS = [
   { x: 40.5, y: 7.5, size: 5.6, tone: "gold" },
@@ -222,6 +234,37 @@ export default function SiteHome({ lang, fontClass }) {
             </div>
           </div>
         </section>
+
+        {SHOWCASE[lang] && (
+          <section className="pr-showcase" id="invitation-digitale">
+            <div className="pr-wrap">
+              <a
+                className="pr-showcase-card rv"
+                href={SHOWCASE[lang].href}
+                target="_blank"
+                rel="noopener"
+                onClick={() => track("showcase_click", { lang, item: "bar-mitsva" })}
+              >
+                <div className="pr-showcase-art">
+                  <Image src="/images/refonte/invitation-barmitsva.webp" alt={SHOWCASE[lang].alt} width={720} height={720} sizes="(max-width: 899px) 70vw, 380px" />
+                </div>
+                <div className="pr-showcase-copy">
+                  <p className="pr-showcase-kicker">{SHOWCASE[lang].kicker}</p>
+                  <h2 className="pr-showcase-title">{SHOWCASE[lang].title}</h2>
+                  <p className="pr-showcase-text">{SHOWCASE[lang].text}</p>
+                  <ul className="pr-showcase-tags">
+                    {SHOWCASE[lang].tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <span className="pr-btn pr-showcase-btn">
+                    {SHOWCASE[lang].cta} <ArrowUpRight className="pr-btn-icon" />
+                  </span>
+                </div>
+              </a>
+            </div>
+          </section>
+        )}
       </main>
     </SiteShell>
   );
