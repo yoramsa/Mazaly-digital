@@ -16,7 +16,6 @@ const STEP_ICONS = { imagine: Bulb, cree: Layers, grandir: Bars };
 const delay = (i) => ({ "--d": `${i * 0.09}s` });
 
 // Étoiles (positions en % du cadre du M) : elles scintillent par-dessus l'image sans la déformer.
-// Les reflets de l'anneau vivent dans la couche de l'anneau et suivent donc son orbite.
 const HERO_STARS = [
   { x: 40.5, y: 7.5, size: 5.6, tone: "gold" },
   { x: 46.8, y: 13.2, size: 3.8, tone: "lilac" },
@@ -24,12 +23,6 @@ const HERO_STARS = [
   { x: 94.2, y: 15.5, size: 4.4, tone: "lilac" },
   { x: 95.4, y: 72.5, size: 5.2, tone: "gold" },
   { x: 58.5, y: 93.5, size: 3.6, tone: "lilac" },
-];
-const RING_GLINTS = [
-  { x: 51.8, y: 81.8, size: 4.4, tone: "white" },
-  { x: 93.2, y: 55.0, size: 4.4, tone: "white" },
-  { x: 8.9, y: 68.8, size: 3.6, tone: "white" },
-  { x: 75.5, y: 12.0, size: 3.6, tone: "white" },
 ];
 const TWINKLE_COLORS = { gold: "#ffd9a0", lilac: "#eadcff", white: "#ffffff" };
 
@@ -42,6 +35,23 @@ function Twinkle({ star, index }) {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 0c.8 8 4 11.2 12 12-8 .8-11.2 4-12 12-.8-8-4-11.2-12-12 8-.8 11.2-4 12-12Z" fill={TWINKLE_COLORS[star.tone]} />
       </svg>
+    </span>
+  );
+}
+
+// Anneau en orbite : l'image de l'anneau est « dépliée » en cercle, tourne sur elle-même, puis est
+// reprojetée sur son ellipse d'origine (centre, inclinaison et aplatissement mesurés sur l'image).
+// Deux copies : la moitié arrière passe derrière le M, la moitié avant devant lui.
+function OrbitRing({ side }) {
+  return (
+    <span className={`pr-orbit pr-orbit-${side}`} aria-hidden="true">
+      <span className="pr-orbit-proj">
+        <span className="pr-orbit-spin">
+          <span className="pr-orbit-unproj">
+            <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
+          </span>
+        </span>
+      </span>
     </span>
   );
 }
@@ -66,13 +76,9 @@ export default function SiteHome({ lang, fontClass }) {
             <div className="pr-hero-visual" id="stage" aria-hidden="true">
               <div className="pr-hero-float">
                 <div className="pr-hero-tilt" id="tilt">
+                  <OrbitRing side="back" />
                   <Image className="pr-hero-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
-                  <span className="pr-hero-ring">
-                    <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
-                    {RING_GLINTS.map((star, i) => (
-                      <Twinkle star={star} index={i + HERO_STARS.length} key={`r${i}`} />
-                    ))}
-                  </span>
+                  <OrbitRing side="front" />
                   {HERO_STARS.map((star, i) => (
                     <Twinkle star={star} index={i} key={i} />
                   ))}

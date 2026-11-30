@@ -98,10 +98,18 @@
 .pr-hero-float { animation: prHeroFloat 8s ease-in-out 0.9s infinite; will-change: transform; }
 .pr-hero-tilt { position: relative; transition: transform 0.35s ease-out; transform-style: preserve-3d; will-change: transform; }
 .pr-hero-tilt img { display: block; width: 100%; height: auto; }
-/* anneau lumineux : couche indépendante par-dessus le M. Lent balancement orbital (rotation <= 5° + respiration),
-   transform/opacity uniquement ; le M, lui, ne tourne jamais sur lui-même */
-.pr-hero-ring { position: absolute; inset: 0; transform-origin: 50% 48%; pointer-events: none; will-change: transform; animation: prRingIn 0.9s 0.45s ease-out both, prRingOrbit 15s ease-in-out 1.35s infinite alternate; }
-.pr-hero-ring img { display: block; width: 100%; height: auto; }
+/* anneau lumineux en orbite autour du M : couche indépendante, tour complet en 24 s (transform seul).
+   Projection : rotate(-8.46deg) scaleY(.484) = ellipse mesurée de l'anneau ; l'image est dépliée en cercle (inverse),
+   tourne, puis est reprojetée. Moitié arrière derrière le M, moitié avant devant. Le M, lui, ne tourne jamais. */
+.pr-orbit { position: absolute; inset: 0; pointer-events: none; animation: prRingIn 0.9s 0.45s ease-out both; }
+.pr-orbit-back { z-index: 0; clip-path: polygon(-263.58% 117.00%, 354.62% -26.18%, 308.64% -507.50%, -309.56% -364.32%); }
+.pr-orbit-front { z-index: 2; clip-path: polygon(-263.58% 117.00%, 354.62% -26.18%, 400.59% 455.15%, -217.61% 598.33%); }
+.pr-hero-m { position: relative; z-index: 1; }
+.pr-orbit-proj, .pr-orbit-spin, .pr-orbit-unproj { position: absolute; inset: 0; transform-origin: 45.52% 45.41%; }
+.pr-orbit-proj { transform: rotate(-8.46deg) scaleY(0.484); }
+.pr-orbit-spin { will-change: transform; animation: prOrbitSpin 24s linear 0.9s infinite; }
+.pr-orbit-unproj { transform: scaleY(2.066) rotate(8.46deg); }
+.pr-orbit img { display: block; width: 100%; height: 100%; }
 /* scintillements des petites étoiles et reflets de l'anneau : opacité + échelle uniquement, après l'apparition du M */
 .pr-twinkle { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0.4); opacity: 0; animation: prTwinkle var(--tp, 3.6s) ease-in-out var(--td, 1.4s) infinite; pointer-events: none; }
 .pr-twinkle svg { display: block; width: 100%; height: 100%; }
@@ -457,7 +465,7 @@
 @keyframes prGlow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
 @keyframes prTwinkle { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 45%, 55% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.12); } }
 @keyframes prRingIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes prRingOrbit { 0% { transform: rotate(-4.5deg) scale(1); } 50% { transform: rotate(0.5deg) scale(1.012); } 100% { transform: rotate(4.5deg) scale(1); } }
+@keyframes prOrbitSpin { to { transform: rotate(360deg); } }
 @keyframes prRing { 0% { opacity: 0.5; transform: scale(1); } 65%, 100% { opacity: 0; transform: scale(1.4); } }
 @keyframes prRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes prShine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
@@ -465,14 +473,14 @@
 @keyframes prTickerRtl { to { transform: translateX(50%); } }
 @keyframes prDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-.pr-hero.pr-paused .pr-hero-float, .pr-hero.pr-paused .pr-hero-ring, .pr-hero.pr-paused .pr-hero-visual::before, .pr-hero.pr-paused .pr-twinkle, .pr-hero.pr-paused .pr-play-circle::after { animation-play-state: paused; }
+.pr-hero.pr-paused .pr-hero-float, .pr-hero.pr-paused .pr-orbit-spin, .pr-hero.pr-paused .pr-hero-visual::before, .pr-hero.pr-paused .pr-twinkle, .pr-hero.pr-paused .pr-play-circle::after { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .pr-hero-visual::before { animation: none; opacity: 0.6; }
   .pr-twinkle, .pr-play-circle::after { display: none; }
   .pr-btn-primary::after { display: none; }
   .pr-js .pr-hj-device, .pr-js .pr-hj-stage.in .pr-hj-device { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
-  .pr-in, .pr-hero-visual, .pr-hero-float, .pr-hero-ring, .pr-accent, .pr-menu, .pr-lang-menu, .pr-ticker-track { animation: none !important; }
+  .pr-in, .pr-hero-visual, .pr-hero-float, .pr-orbit-spin, .pr-accent, .pr-menu, .pr-lang-menu, .pr-ticker-track { animation: none !important; }
   .pr-js .rv { opacity: 1; transform: none; transition: none; }
   .pr-card, .pr-card-art, .pr-card-go, .pr-work, .pr-work::after, .pr-work-media img, .pr-btn, .pr-aside-arrow, .pr-dot::before, .pr-back, .pr-legal-others a { transition: none !important; }
   .pr-root .wa-float { transition: none; }
