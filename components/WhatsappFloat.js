@@ -7,13 +7,13 @@ import { track } from "@/lib/analytics";
 const TEXT = {
   he: {
     label: "דברו איתנו בוואטסאפ",
-    default: "שלום, אשמח לקבל פרטים על השירותים שלכם.",
+    default: "היי Mazaly Digital! אשמח לשוחח איתכם על רעיון או פרויקט.",
     bubble: "יש לכם שאלה? דברו איתנו!",
     close: "סגירה",
   },
   fr: {
     label: "Parlez-nous sur WhatsApp",
-    default: "Bonjour, je souhaite discuter de mon projet avec Mazaly Digital.",
+    default: "Bonjour Mazaly Digital ! J'aimerais échanger avec vous au sujet d'une idée ou d'un projet.",
     bubble: "Une question ? Discutons !",
     close: "Fermer",
   },
