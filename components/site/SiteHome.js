@@ -59,13 +59,21 @@ function OrbitRing({ side }) {
 export default function SiteHome({ lang, fontClass }) {
   const t = siteContent[lang];
   const shell = shellContent(lang);
-  const [formOpen, setFormOpen] = useState(false);
+  const [openSignal, setOpenSignal] = useState(0);
+  const formOpen = openSignal > 0;
   const formRef = useRef(null);
   const univers = useCarousel(t.dir);
 
+  // Un compteur plutôt qu'un booléen : cliquer de nouveau sur « Parlons de votre projet »
+  // (depuis le hero ou le bloc contact) doit toujours reconduire au formulaire, même s'il
+  // est déjà ouvert — le formulaire ne se referme jamais une fois affiché.
+  function openForm() {
+    setOpenSignal((s) => s + 1);
+  }
+
   useEffect(() => {
-    if (formOpen) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [formOpen]);
+    if (openSignal > 0) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [openSignal]);
 
   return (
     <SiteShell lang={lang} shell={shell} homeHref={homePath[lang]} switchHref={homePath} fontClass={fontClass} variant="home">
@@ -92,7 +100,7 @@ export default function SiteHome({ lang, fontClass }) {
               </h1>
               <p className="pr-hero-lead pr-in pr-in-3">{t.hero.lead}</p>
               <div className="pr-hero-actions">
-                <button type="button" className="pr-btn pr-btn-primary pr-in pr-in-4" onClick={() => setFormOpen(true)}>
+                <button type="button" className="pr-btn pr-btn-primary pr-in pr-in-4" onClick={openForm}>
                   {t.hero.ctaPrimary} <ArrowUpRight className="pr-btn-icon" />
                 </button>
                 <a className="pr-play pr-in pr-in-5" href="#creations">
@@ -196,14 +204,8 @@ export default function SiteHome({ lang, fontClass }) {
               </div>
               <div className="pr-banner-actions-col">
                 <div className="pr-banner-actions">
-                  <button
-                    type="button"
-                    className="pr-btn pr-btn-primary pr-banner-btn"
-                    onClick={() => setFormOpen((v) => !v)}
-                    aria-expanded={formOpen}
-                    aria-controls="pr-devis"
-                  >
-                    {formOpen ? t.contact.closeForm : t.contact.ctaLabel} <ArrowUpRight className="pr-btn-icon" />
+                  <button type="button" className="pr-btn pr-btn-primary pr-banner-btn" onClick={openForm}>
+                    {t.contact.ctaLabel} <ArrowUpRight className="pr-btn-icon" />
                   </button>
                   <a
                     className="pr-wa-btn"
@@ -217,16 +219,6 @@ export default function SiteHome({ lang, fontClass }) {
                   </a>
                 </div>
                 <p className="pr-banner-note">{t.contact.reassurance}</p>
-                <a
-                  className="pr-discovery"
-                  href={waLink(t.contact.discovery.message)}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => track("discovery_click", { lang })}
-                >
-                  <span className="pr-discovery-label">{t.contact.discovery.label} ↗</span>
-                  <span className="pr-discovery-desc">{t.contact.discovery.desc}</span>
-                </a>
               </div>
             </div>
 
