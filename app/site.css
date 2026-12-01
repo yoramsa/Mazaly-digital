@@ -41,6 +41,7 @@
 
 /* ---------- Header ---------- */
 .pr-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; }
+.pr-home section[id] { scroll-margin-top: 84px; }
 /* le flou est sur un pseudo-élément : un backdrop-filter sur l'en-tête piégerait la barre fixe mobile */
 .pr-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--pr-bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .pr-header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
@@ -260,10 +261,15 @@
 .pr-banner-title { margin: 0; color: var(--pr-title); font-size: clamp(24px, 6.4vw, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
 .pr-banner-title span { display: block; }
 .pr-banner-lead { margin: 8px 0 0; color: var(--pr-body); font-size: 16px; font-weight: 500; line-height: 1.5; }
-.pr-banner-actions { display: flex; align-items: center; gap: 12px; }
+.pr-banner-actions-col { display: flex; flex-direction: column; gap: 12px; }
+.pr-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .pr-banner-btn { flex: 1 1 auto; }
-.pr-wa-round { display: grid; place-items: center; width: 58px; height: 58px; flex: none; border: 3px solid #fff; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 14px 26px -10px rgba(16, 120, 60, 0.55); transition: transform 0.25s; }
-.pr-wa-round svg { width: 28px; height: 28px; }
+.pr-wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex: 1 1 auto; min-height: 54px; padding: 0 22px; border: 0; border-radius: 999px; background: #25d366; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 14px 26px -10px rgba(16, 120, 60, 0.55); transition: transform 0.25s; }
+.pr-wa-btn svg { width: 22px; height: 22px; flex: none; }
+.pr-banner-note { margin: 0; font-size: 13.5px; color: var(--pr-text); }
+.pr-discovery { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; }
+.pr-discovery-label { font-size: 14.5px; font-weight: 700; color: var(--pr-violet); text-decoration: underline; text-underline-offset: 3px; }
+.pr-discovery-desc { font-size: 13px; color: var(--pr-text); }
 .pr-form-wrap { max-width: 720px; margin: 28px auto 0; scroll-margin-top: 96px; }
 .pr-form-wrap[hidden] { display: none; }
 
@@ -285,12 +291,6 @@
 .pr-light-zone .mz-form-select { background-image: linear-gradient(45deg, transparent 50%, var(--pr-violet) 50%), linear-gradient(135deg, var(--pr-violet) 50%, transparent 50%); background-position: calc(100% - 22px) center, calc(100% - 17px) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
 [dir="rtl"] .pr-light-zone .mz-form-select { background-position: 22px center, 17px center; }
 .pr-light-zone .mz-form-select option { background: #fff; color: var(--pr-ink); }
-.pr-light-zone .mz-pick-hint { color: #7a6c8c; }
-.pr-light-zone .mz-pick-group-label { color: var(--pr-violet); }
-.pr-light-zone .mz-pick-chip { background: #faf4fb; border-color: #dccbe6; color: var(--pr-ink); font-family: var(--pr-font); letter-spacing: -0.01em; }
-.pr-light-zone .mz-pick-chip.is-on { color: #fff; border-color: transparent; }
-.pr-light-zone .mz-pick-orb { border-color: #c4a6e3; background: #fff; }
-.pr-light-zone .mz-pick-chip.is-on .mz-pick-orb { border-color: #fff; }
 .pr-light-zone .mz-form-error { color: #be123c; font-size: 14px; }
 .pr-light-zone .mz-form-done { background: #fff; border: 1px solid var(--pr-line); }
 .pr-light-zone .mz-form-done p { color: var(--pr-ink); }
@@ -355,7 +355,7 @@
   .pr-work:hover::after { transform: translateX(-130%); }
   .pr-work:hover .pr-work-media img { transform: scale(1.06); }
   .pr-round-btn:not(:disabled):hover { background: rgba(255, 255, 255, 0.18); }
-  .pr-wa-round:hover { transform: scale(1.08); }
+  .pr-wa-btn:hover { transform: translateY(-2px); }
   .pr-back:hover { transform: translateX(-3px); }
   [dir="rtl"] .pr-back:hover { transform: translateX(3px); }
   .pr-legal-others a:hover { border-color: #c9a2ee; transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(110, 40, 160, 0.5); }

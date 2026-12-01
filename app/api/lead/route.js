@@ -37,33 +37,29 @@ export async function POST(req) {
     return Response.json({ ok: true });
   }
 
-  const name = clean(data.name, 200);
-  const company = clean(data.company, 200);
-  const email = clean(data.email, 200);
-  const phone = clean(data.phone, 60);
-  const projectType = clean(data.projectType, 200);
-  const budget = clean(data.budget, 200);
+  const firstName = clean(data.firstName, 200);
+  const contact = clean(data.contact, 200);
   const message = clean(data.message, 4000);
   const lang = clean(data.lang, 10);
   const page = clean(data.page, 200);
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!name || !email || !EMAIL_RE.test(email)) {
+  const isEmail = contact.includes("@");
+  if (!firstName || !contact || (isEmail && !EMAIL_RE.test(contact))) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
+  const email = isEmail ? contact : "";
+  const phone = isEmail ? "" : contact;
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_TO_EMAIL;
   const from = process.env.LEAD_FROM_EMAIL || "Mazaly Digital <onboarding@resend.dev>";
 
   const summary = [
-    `Nom: ${name}`,
-    company && `Entreprise: ${company}`,
-    `E-mail: ${email}`,
+    `Prénom: ${firstName}`,
+    email && `E-mail: ${email}`,
     phone && `Téléphone: ${phone}`,
-    projectType && `Type de projet: ${projectType}`,
-    budget && `Budget indicatif: ${budget}`,
-    message && `Besoin: ${message}`,
+    message && `Idée: ${message}`,
     `Langue: ${lang || "-"}`,
     `Page: ${page || "-"}`,
   ]
@@ -87,8 +83,8 @@ export async function POST(req) {
       body: JSON.stringify({
         from,
         to,
-        reply_to: email,
-        subject: `Nouvelle demande Mazaly Digital : ${name}${company ? ` (${company})` : ""}`,
+        ...(email ? { reply_to: email } : {}),
+        subject: `Nouvelle demande Mazaly Digital : ${firstName}`,
         text: summary,
       }),
     });

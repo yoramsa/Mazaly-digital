@@ -92,9 +92,9 @@ export default function SiteHome({ lang, fontClass }) {
               </h1>
               <p className="pr-hero-lead pr-in pr-in-3">{t.hero.lead}</p>
               <div className="pr-hero-actions">
-                <a className="pr-btn pr-btn-primary pr-in pr-in-4" href={waLink(t.hero.ctaPrimaryMessage)}>
+                <button type="button" className="pr-btn pr-btn-primary pr-in pr-in-4" onClick={() => setFormOpen(true)}>
                   {t.hero.ctaPrimary} <ArrowUpRight className="pr-btn-icon" />
-                </a>
+                </button>
                 <a className="pr-play pr-in pr-in-5" href="#creations">
                   <span className="pr-play-circle"><Play /></span>
                   {t.hero.ctaSecondary}
@@ -194,25 +194,38 @@ export default function SiteHome({ lang, fontClass }) {
                 </h2>
                 <p className="pr-banner-lead">{t.contact.lead}</p>
               </div>
-              <div className="pr-banner-actions">
-                <button
-                  type="button"
-                  className="pr-btn pr-btn-primary pr-banner-btn"
-                  onClick={() => setFormOpen((v) => !v)}
-                  aria-expanded={formOpen}
-                  aria-controls="pr-devis"
-                >
-                  {formOpen ? t.contact.closeForm : t.contact.ctaQuote} <ArrowUpRight className="pr-btn-icon" />
-                </button>
+              <div className="pr-banner-actions-col">
+                <div className="pr-banner-actions">
+                  <button
+                    type="button"
+                    className="pr-btn pr-btn-primary pr-banner-btn"
+                    onClick={() => setFormOpen((v) => !v)}
+                    aria-expanded={formOpen}
+                    aria-controls="pr-devis"
+                  >
+                    {formOpen ? t.contact.closeForm : t.contact.ctaLabel} <ArrowUpRight className="pr-btn-icon" />
+                  </button>
+                  <a
+                    className="pr-wa-btn"
+                    href={waLink(t.contact.message)}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => track("whatsapp_click", { lang, source: "contact" })}
+                  >
+                    <WhatsApp />
+                    {t.contact.whatsappLabel}
+                  </a>
+                </div>
+                <p className="pr-banner-note">{t.contact.reassurance}</p>
                 <a
-                  className="pr-wa-round"
-                  href={waLink(t.contact.message)}
+                  className="pr-discovery"
+                  href={waLink(t.contact.discovery.message)}
                   target="_blank"
                   rel="noopener"
-                  aria-label={t.a11y.whatsapp}
-                  onClick={() => track("whatsapp_click", { lang, source: "contact" })}
+                  onClick={() => track("discovery_click", { lang })}
                 >
-                  <WhatsApp />
+                  <span className="pr-discovery-label">{t.contact.discovery.label} ↗</span>
+                  <span className="pr-discovery-desc">{t.contact.discovery.desc}</span>
                 </a>
               </div>
             </div>

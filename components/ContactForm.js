@@ -6,17 +6,13 @@ import { track } from "@/lib/analytics";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function looksLikeEmail(value) {
+  return value.includes("@");
+}
+
 export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
   const f = content.form;
-  const [values, setValues] = useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    projectType: "",
-    budget: "",
-    message: "",
-  });
+  const [values, setValues] = useState({ firstName: "", contact: "", message: "" });
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -27,11 +23,10 @@ export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
 
   function validate() {
     const next = {};
-    if (!values.name.trim()) next.name = f.requiredName;
-    if (!values.company.trim()) next.company = f.requiredCompany;
-    if (!values.email.trim() || !EMAIL_RE.test(values.email.trim())) next.email = f.requiredEmail;
-    if (!values.projectType) next.projectType = f.requiredProjectType;
-    if (!values.message.trim()) next.message = f.requiredMessage;
+    if (!values.firstName.trim()) next.firstName = f.requiredFirstName;
+    const contact = values.contact.trim();
+    if (!contact) next.contact = f.requiredContact;
+    else if (looksLikeEmail(contact) && !EMAIL_RE.test(contact)) next.contact = f.requiredContact;
     return next;
   }
 
@@ -55,7 +50,7 @@ export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
       });
       if (!res.ok) throw new Error("bad_status");
       setStatus("success");
-      track("contact_submit", { lang, page, projectType: values.projectType });
+      track("contact_submit", { lang, page });
     } catch {
       setStatus("error");
     }
@@ -87,108 +82,31 @@ export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
 
       <div className="mz-form-row">
         <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-name">{f.nameLabel}</label>
+          <label className="mz-form-label" htmlFor="ct-firstname">{f.firstNameLabel}</label>
           <input
             className="mz-form-input"
-            id="ct-name"
-            value={values.name}
-            onChange={setField("name")}
-            placeholder={f.namePh}
-            aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? "ct-name-err" : undefined}
+            id="ct-firstname"
+            value={values.firstName}
+            onChange={setField("firstName")}
+            placeholder={f.firstNamePh}
+            aria-invalid={!!errors.firstName}
+            aria-describedby={errors.firstName ? "ct-firstname-err" : undefined}
           />
-          {errors.name && <p className="mz-form-error" id="ct-name-err">{errors.name}</p>}
+          {errors.firstName && <p className="mz-form-error" id="ct-firstname-err">{errors.firstName}</p>}
         </div>
         <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-company">{f.companyLabel}</label>
+          <label className="mz-form-label" htmlFor="ct-contact">{f.contactLabel}</label>
           <input
             className="mz-form-input"
-            id="ct-company"
-            value={values.company}
-            onChange={setField("company")}
-            placeholder={f.companyPh}
-            aria-invalid={!!errors.company}
-            aria-describedby={errors.company ? "ct-company-err" : undefined}
+            id="ct-contact"
+            value={values.contact}
+            onChange={setField("contact")}
+            placeholder={f.contactPh}
+            aria-invalid={!!errors.contact}
+            aria-describedby={errors.contact ? "ct-contact-err" : undefined}
           />
-          {errors.company && <p className="mz-form-error" id="ct-company-err">{errors.company}</p>}
+          {errors.contact && <p className="mz-form-error" id="ct-contact-err">{errors.contact}</p>}
         </div>
-      </div>
-
-      <div className="mz-form-row">
-        <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-email">{f.emailLabel}</label>
-          <input
-            className="mz-form-input"
-            id="ct-email"
-            type="email"
-            value={values.email}
-            onChange={setField("email")}
-            placeholder={f.emailPh}
-            aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? "ct-email-err" : undefined}
-          />
-          {errors.email && <p className="mz-form-error" id="ct-email-err">{errors.email}</p>}
-        </div>
-        <div className="mz-form-field">
-          <label className="mz-form-label" htmlFor="ct-phone">{f.phoneLabel}</label>
-          <input
-            className="mz-form-input"
-            id="ct-phone"
-            type="tel"
-            value={values.phone}
-            onChange={setField("phone")}
-            placeholder={f.phonePh}
-          />
-        </div>
-      </div>
-
-      <fieldset
-        className="mz-form-field mz-pick"
-        role="radiogroup"
-        aria-required="true"
-        aria-invalid={!!errors.projectType}
-        aria-describedby={errors.projectType ? "ct-type-err" : "ct-type-hint"}
-      >
-        <legend className="mz-form-label">{f.projectTypeLabel}</legend>
-        <p className="mz-pick-hint" id="ct-type-hint">{f.projectTypeHint}</p>
-        {f.projectTypeGroups.map((group, gi) => (
-          <div className="mz-pick-group" key={gi}>
-            {group.label && <p className="mz-pick-group-label">{group.label}</p>}
-            <div className="mz-pick-list">
-              {group.options.map((opt, oi) => {
-                const on = values.projectType === opt;
-                return (
-                  <label className={`mz-pick-chip${on ? " is-on" : ""}`} key={opt} style={{ "--i": gi * 6 + oi }}>
-                    <input
-                      type="radio"
-                      name="projectType"
-                      value={opt}
-                      checked={on}
-                      onChange={setField("projectType")}
-                    />
-                    <span className="mz-pick-orb" aria-hidden="true">
-                      <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>
-                    </span>
-                    <span className="mz-pick-text">{opt}</span>
-                    <span className="mz-pick-burst" aria-hidden="true"></span>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-        {errors.projectType && <p className="mz-form-error" id="ct-type-err">{errors.projectType}</p>}
-      </fieldset>
-
-      <div className="mz-form-field">
-        <label className="mz-form-label" htmlFor="ct-budget">{f.budgetLabel}</label>
-        <input
-          className="mz-form-input"
-          id="ct-budget"
-          value={values.budget}
-          onChange={setField("budget")}
-          placeholder={f.budgetPh}
-        />
       </div>
 
       <div className="mz-form-field">
@@ -196,14 +114,11 @@ export default function ContactForm({ content, lang = "fr", page = "/fr" }) {
         <textarea
           className="mz-form-input mz-form-textarea"
           id="ct-message"
-          rows={4}
+          rows={3}
           value={values.message}
           onChange={setField("message")}
           placeholder={f.messagePh}
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? "ct-message-err" : undefined}
         />
-        {errors.message && <p className="mz-form-error" id="ct-message-err">{errors.message}</p>}
       </div>
 
       {status === "error" && (
