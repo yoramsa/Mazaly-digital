@@ -1,5 +1,5 @@
 import LegalLayout from "@/components/LegalLayout";
-import { commitmentMonths, earlyExitMonths, formatPrice, hourlyRate, launch, plans, startingMonthly, startingPrice, vatRatePercent } from "@/data/plans";
+import { commitmentMonths, earlyExitMonths, formatPrice, hourlyRate, startingMonthly, startingPrice, vatRatePercent } from "@/data/plans";
 import { emailDisplay, whatsappDisplay } from "@/lib/site";
 
 export const metadata = {
@@ -14,9 +14,6 @@ export default function AbonnementPage() {
       <h2 className="legal-h2">Structure du paiement</h2>
       <p className="legal-p">Chaque projet comprend un prix de création, payé une seule fois, puis un abonnement mensuel. La création commence à {formatPrice(startingPrice)} et l'abonnement à {formatPrice(startingMonthly)} par mois, hors TVA ({vatRatePercent} %). Les prix de chaque offre sont affichés sur la <a href="/fr/tarifs">page Tarifs</a> ; le devis accepté fixe le montant définitif.</p>
       <p className="legal-p">La création est payée à 50 % à la commande et à 50 % avant la mise en ligne. L'abonnement est facturé chaque mois à partir du début du service.</p>
-
-      <h2 className="legal-h2">Offre de lancement</h2>
-      <p className="legal-p">Les {launch.spotsTotal} premiers clients de l'offre Business bénéficient d'une création à {formatPrice(launch.setup)} au lieu de {formatPrice(plans.find((p) => p.id === launch.planId).setup)}, en échange d'un avis vidéo. Elle couvre jusqu'à 5 pages et une série de retouches.</p>
 
       <h2 className="legal-h2">Modifications et services externes</h2>
       <p className="legal-p">Les modifications réalisées par nous après la mise en ligne sont facturées {formatPrice(hourlyRate)} par heure, hors TVA, après votre accord. Le nom de domaine et les services externes (paiement en ligne, envoi de SMS, licences) sont facturés en plus.</p>

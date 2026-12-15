@@ -1,5 +1,5 @@
 import LegalLayout from "@/components/LegalLayout";
-import { commitmentMonths, earlyExitMonths, formatPrice, hourlyRate, launch, plans, startingMonthly, startingPrice, vatRatePercent } from "@/data/plans";
+import { commitmentMonths, earlyExitMonths, formatPrice, hourlyRate, startingMonthly, startingPrice, vatRatePercent } from "@/data/plans";
 import { emailDisplay, whatsappDisplay } from "@/lib/site";
 
 export const metadata = {
@@ -14,9 +14,6 @@ export default function ManuyPage() {
       <h2 className="legal-h2">מבנה התשלום</h2>
       <p className="legal-p">כל פרויקט כולל תשלום הקמה חד-פעמי, ולאחריו מנוי חודשי. ההקמה מתחילה ב-{formatPrice(startingPrice, "he")} והמנוי ב-{formatPrice(startingMonthly, "he")} לחודש, לפני מע״מ ({vatRatePercent}%). מחירי החבילות מופיעים ב<a href="/mehirim">עמוד המחירים</a>; הצעת המחיר שאושרה קובעת את הסכום הסופי.</p>
       <p className="legal-p">ההקמה משולמת 50% בהזמנה ו-50% לפני העלייה לאוויר. המנוי מחויב מדי חודש מתחילת השירות.</p>
-
-      <h2 className="legal-h2">מבצע השקה</h2>
-      <p className="legal-p">{launch.spotsTotal} הלקוחות הראשונים של חבילת Business ישלמו {formatPrice(launch.setup, "he")} על ההקמה במקום {formatPrice(plans.find((p) => p.id === launch.planId).setup, "he")}, בתמורה להמלצת וידאו. המבצע כולל עד 5 עמודים וסבב תיקונים אחד.</p>
 
       <h2 className="legal-h2">שינויים ושירותים חיצוניים</h2>
       <p className="legal-p">שינויים שאנחנו מבצעים אחרי העלייה לאוויר עולים {formatPrice(hourlyRate, "he")} לשעה, לפני מע״מ, באישורכם. שם הדומיין ושירותים חיצוניים (סליקה, שליחת SMS, רישיונות) מחויבים בנפרד.</p>

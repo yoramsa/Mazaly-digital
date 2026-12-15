@@ -4,7 +4,7 @@ import { useState } from "react";
 import PlanCards from "@/components/site/PlanCards";
 import SiteShell from "@/components/site/SiteShell";
 import { ArrowRight, WhatsApp } from "@/components/site/SiteIcons";
-import { exactWithVat, firstYear, formatPrice, launch, plans } from "@/data/plans";
+import { exactWithVat, firstYear, formatPrice, plans } from "@/data/plans";
 import { pricing, pricingPath } from "@/lib/content.pricing";
 import { homePath, legalPath, shellContent } from "@/lib/content.site";
 import { track } from "@/lib/analytics";
@@ -13,16 +13,12 @@ import { waLink } from "@/lib/site";
 function Bill({ lang, vat }) {
   const t = pricing[lang];
   const [planId, setPlanId] = useState("business");
-  const [useLaunch, setUseLaunch] = useState(false);
   const plan = plans.find((p) => p.id === planId);
   const name = t.plans[planId].name;
-  const launchable = launch.planId === planId && launch.spotsLeft > 0;
-  const launched = launchable && useLaunch;
-  const setup = launched ? launch.setup : plan.setup;
   const value = (amount) => (vat ? exactWithVat(amount) : amount);
   const price = (amount) => formatPrice(amount, lang);
 
-  const half = price(value(setup / 2));
+  const half = price(value(plan.setup / 2));
   const amounts = { order: half, launch: half, monthly: `${price(value(plan.monthly))} ${t.perMonth}` };
 
   return (
@@ -38,12 +34,6 @@ function Bill({ lang, vat }) {
               </button>
             ))}
           </div>
-          {launchable && (
-            <label className="pr-bill-check">
-              <input type="checkbox" checked={useLaunch} onChange={(e) => setUseLaunch(e.target.checked)} />
-              <span>{t.launch.apply}</span>
-            </label>
-          )}
         </div>
 
         <div className="pr-bill" aria-live="polite">
@@ -55,12 +45,6 @@ function Bill({ lang, vat }) {
             <span>{t.bill.creation(name)}</span>
             <b>{price(value(plan.setup))}</b>
           </p>
-          {launched && (
-            <p className="pr-bill-line pr-bill-discount">
-              <span>{t.launch.discount}</span>
-              <b dir="ltr">−{price(value(plan.setup - setup))}</b>
-            </p>
-          )}
           <ol className="pr-bill-steps">
             {t.bill.steps.map((step) => (
               <li key={step.id}>
@@ -72,12 +56,12 @@ function Bill({ lang, vat }) {
           </ol>
           <p className="pr-bill-total">
             <span>{t.bill.year}</span>
-            <b>{price(value(firstYear(setup, plan.monthly)))}</b>
+            <b>{price(value(firstYear(plan.setup, plan.monthly)))}</b>
           </p>
           {plan.from && <p className="pr-bill-note">{t.bill.fromNote}</p>}
           <a
             className="pr-btn pr-btn-primary pr-bill-btn"
-            href={waLink(t.planMessage(name, launched))}
+            href={waLink(t.planMessage(name))}
             target="_blank"
             rel="noopener"
             onClick={() => track("plan_click", { lang, plan: planId, source: "bill" })}
