@@ -49,7 +49,7 @@ function OrbitRing({ side }) {
       <span className="pr-orbit-proj">
         <span className="pr-orbit-spin">
           <span className="pr-orbit-unproj">
-            <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
+            <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 1240px" quality={90} />
           </span>
         </span>
       </span>
@@ -86,7 +86,7 @@ export default function SiteHome({ lang, fontClass }) {
               <div className="pr-hero-float">
                 <div className="pr-hero-tilt" id="tilt">
                   <OrbitRing side="back" />
-                  <Image className="pr-hero-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 640px" />
+                  <Image className="pr-hero-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 80vw, 1240px" quality={90} />
                   <OrbitRing side="front" />
                   {HERO_STARS.map((star, i) => (
                     <Twinkle star={star} index={i} key={i} />
@@ -141,7 +141,7 @@ export default function SiteHome({ lang, fontClass }) {
                   <li className="pr-slide" key={item.id}>
                     <article className={`pr-card pr-card-${item.id} rv`} style={delay(i)}>
                       <div className="pr-card-art">
-                        <Image src={item.image} alt="" width={item.w} height={item.h} sizes="(max-width: 899px) 80vw, 340px" />
+                        <Image src={item.image} alt="" width={item.w} height={item.h} sizes="(max-width: 899px) 80vw, 340px" quality={90} />
                       </div>
                       <div className="pr-card-body">
                         <Icon className="pr-card-icon" />
@@ -197,7 +197,7 @@ export default function SiteHome({ lang, fontClass }) {
         <section className="pr-contact" id="contact">
           <div className="pr-wrap">
             <div className="pr-banner-card rv" data-wa-hide>
-              <Image className="pr-banner-art pr-only-desktop" src="/images/refonte/contact-ribbon.webp" alt="" width={800} height={365} />
+              <Image className="pr-banner-art pr-only-desktop" src="/images/refonte/contact-ribbon.webp" alt="" width={800} height={365} quality={90} />
               <Image className="pr-banner-art pr-banner-rocket pr-only-mobile" src="/images/refonte/contact-rocket.webp" alt="" width={560} height={560} />
               <div className="pr-banner-copy">
                 <h2 className="pr-banner-title">

@@ -6,7 +6,7 @@ import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
-const CRYSTALS = { start: [480, 442], business: [480, 370], signature: [480, 531] };
+const CRYSTALS = { start: [639, 588], business: [753, 578], signature: [590, 655] };
 const TONES = {
   start: { fill: ["#1c1262", "#3d1293"], line: ["#6f7bff", "#b45cff", "#ff5fd2"] },
   business: { fill: ["#2c0f5e", "#9a1795"], line: ["#ff5fc0", "#f07bff", "#ff4fb0"] },
@@ -49,7 +49,7 @@ export default function PlanCards({ lang, vat = false, source }) {
           <li className={`tf-card tf-card-${plan.id}`} data-card key={plan.id}>
             <Outline id={plan.id} />
             <span className="tf-crystal" data-crystal aria-hidden="true">
-              <Image src={`/images/tarifs/cristal-${plan.id}.webp`} alt="" width={width} height={height} sizes="240px" />
+              <Image src={`/images/tarifs/cristal-${plan.id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 240px, 440px" quality={90} />
             </span>
             <h2 className="tf-name" lang="en">{text.name}</h2>
             <p className="tf-desc">{text.desc}</p>

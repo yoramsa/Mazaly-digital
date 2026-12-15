@@ -26,6 +26,7 @@ const nextConfig = {
     agentUpgrade: "security",
   },
   images: {
+    qualities: [75, 90],
     minimumCacheTTL: 31536000,
   },
   async headers() {

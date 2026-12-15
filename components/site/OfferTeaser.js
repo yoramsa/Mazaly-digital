@@ -11,7 +11,7 @@ import { teaser } from "@/lib/content.teaser";
 import { track } from "@/lib/analytics";
 
 const GLOW = [[40, 0.035], [31, 0.045], [23, 0.06], [16, 0.09], [10.5, 0.18], [6.5, 1]];
-const CRYSTALS = [["start", 480, 442], ["business", 480, 370], ["signature", 480, 531]];
+const CRYSTALS = [["start", 639, 588], ["business", 753, 578], ["signature", 590, 655]];
 
 function useTeaserThread(ref) {
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function OfferTeaser({ lang }) {
         <div className="ot-crystals" data-orbit aria-hidden="true">
           {CRYSTALS.map(([id, width, height]) => (
             <span className={`ot-crystal ot-crystal-${id}`} key={id}>
-              <Image src={`/images/tarifs/cristal-${id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 130px, 220px" />
+              <Image src={`/images/tarifs/cristal-${id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 130px, 440px" quality={90} />
             </span>
           ))}
         </div>

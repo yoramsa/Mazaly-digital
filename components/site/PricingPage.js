@@ -87,7 +87,7 @@ const VALUE_ICONS = [
 function Ring({ side }) {
   return (
     <span className={`tf-ring tf-ring-${side}`}>
-      <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 46vw, 540px" />
+      <Image src="/images/refonte/hero-ring.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 46vw, 1080px" quality={90} />
       <span className="tf-shine"><span className="tf-shine-plane"><i /></span></span>
     </span>
   );
@@ -132,7 +132,7 @@ export default function PricingPage({ lang, fontClass }) {
             <div className="tf-emblem" aria-hidden="true">
               <div className="tf-emblem-float">
                 <Ring side="back" />
-                <Image className="tf-emblem-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 46vw, 540px" />
+                <Image className="tf-emblem-m" src="/images/refonte/hero-m-solo.webp" alt="" width={1280} height={822} priority sizes="(max-width: 899px) 46vw, 1080px" quality={90} />
                 <Ring side="front" />
               </div>
             </div>
