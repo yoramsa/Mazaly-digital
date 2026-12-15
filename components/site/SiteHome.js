@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import SiteShell from "@/components/site/SiteShell";
+import OfferTeaser from "@/components/site/OfferTeaser";
 import SiteCreations from "@/components/site/SiteCreations";
 import { CarouselNav, useCarousel } from "@/components/site/Carousel";
 import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Video, Bulb, Bars } from "@/components/site/SiteIcons";
@@ -190,6 +191,8 @@ export default function SiteHome({ lang, fontClass }) {
             </ol>
           </div>
         </section>
+
+        <OfferTeaser lang={lang} />
 
         <section className="pr-contact" id="contact">
           <div className="pr-wrap">

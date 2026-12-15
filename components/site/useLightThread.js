@@ -5,14 +5,14 @@ import { useEffect } from "react";
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 // Courbe de séparation clair / sombre, en fractions de la largeur et de la hauteur de la vague.
-const WAVE = [[-0.12, 1.02], [-0.03, 0.86], [0.08, 0.72], [0.2, 0.84], [0.33, 0.78], [0.46, 0.42], [0.58, 0.1], [0.72, 0.1], [0.86, 0.24], [0.95, 0.2], [1.04, 0], [1.12, -0.14]];
+export const WAVE = [[-0.12, 1.02], [-0.03, 0.86], [0.08, 0.72], [0.2, 0.84], [0.33, 0.78], [0.46, 0.42], [0.58, 0.1], [0.72, 0.1], [0.86, 0.24], [0.95, 0.2], [1.04, 0], [1.12, -0.14]];
 const SKEW = [
   [[4, 16], [-2, 2], [-12, -12], [6, -2]],
   [[2, 14], [-2, 4], [-6, -2], [6, -4]],
   [[2, 18], [-4, 2], [-10, -4], [4, -12]],
 ];
 
-function smooth(points) {
+export function smooth(points) {
   let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
   return d + curve(points);
 }

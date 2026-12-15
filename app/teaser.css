@@ -1,0 +1,57 @@
+.ot { --ot-wave: clamp(64px, 9vw, 130px); position: relative; overflow: hidden; margin-bottom: clamp(8px, 1.5vw, 20px); background: linear-gradient(180deg, #21084a 0%, #2a0a58 46%, #1c0540 100%); color: #fff; }
+.ot-wave { position: absolute; z-index: 0; left: 0; top: -1px; width: 100%; height: var(--ot-wave); fill: var(--pr-bg); }
+.ot-foot { position: absolute; z-index: 0; left: 0; bottom: -1px; width: 100%; height: clamp(26px, 4vw, 58px); fill: var(--pr-bg); }
+[dir="rtl"] .ot-foot { transform: scaleX(-1); }
+[dir="rtl"] .ot:not(.is-armed):not(.is-still) .ot-wave { transform: scaleX(-1); }
+.ot-thread { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; pointer-events: none; }
+.ot-thread path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ot.is-armed .ot-thread path { stroke-dashoffset: 1.02; }
+.ot.is-armed.is-live .ot-thread path { stroke-dashoffset: 0; transition: stroke-dashoffset 3.4s cubic-bezier(0.45, 0.05, 0.3, 1); }
+.ot-in { position: relative; z-index: 2; padding-block: calc(var(--ot-wave) + 4px) 88px; }
+.ot-crystals { position: relative; width: min(100%, 330px); height: 132px; margin: 0 auto 26px; }
+.ot-crystal { position: absolute; display: block; }
+.ot-crystal img { display: block; width: 100%; height: auto; }
+.ot-crystal-start { width: 88px; inset-inline-start: 4%; top: 26px; }
+.ot-crystal-business { width: 138px; left: 50%; top: 6px; margin-left: -69px; }
+.ot-crystal-signature { width: 78px; inset-inline-end: 4%; top: 18px; }
+.ot.is-armed .ot-crystal img { opacity: 0; transform: perspective(700px) translate3d(0, 34px, -190px) rotateX(22deg); }
+.ot.is-armed.is-live .ot-crystal img { opacity: 1; transform: none; transition: opacity 0.9s ease, transform 1.3s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.ot.is-live .ot-crystal-start img { transition-delay: 0.7s; }
+.ot.is-live .ot-crystal-business img { transition-delay: 0.95s; }
+.ot.is-live .ot-crystal-signature img { transition-delay: 1.2s; }
+.ot-copy { text-align: center; }
+.ot-title { margin: 0 0 12px; font-size: clamp(31px, 8.6vw, 44px); font-weight: 800; line-height: 1.07; letter-spacing: -0.04em; text-wrap: balance; }
+[dir="rtl"] .ot-title { letter-spacing: -0.015em; line-height: 1.14; }
+.ot-title span { display: inline-block; background: linear-gradient(95deg, #b79bff 0%, #f07bff 48%, #ffa98a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+[dir="rtl"] .ot-title span { background-image: linear-gradient(265deg, #b79bff 0%, #f07bff 48%, #ffa98a 100%); }
+.ot-lead { margin: 0 0 24px; color: #efe4fb; font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.ot-offer { display: grid; justify-items: center; gap: 22px; }
+.ot-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; margin: 0; font-variant-numeric: tabular-nums; }
+.ot-price span { flex: 0 0 100%; color: #efe4fb; font-size: 16px; font-weight: 600; }
+.ot-price strong { font-size: clamp(38px, 3.4vw, 48px); font-weight: 800; line-height: 1.2; letter-spacing: -0.045em; white-space: nowrap; }
+.ot-price b { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.ot-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 13px; width: 100%; max-width: 380px; min-height: 62px; padding: 0 26px; border: 2px solid #ffc9ec; border-radius: 999px; background: linear-gradient(100deg, #3a12b8 0%, #9a1fd6 46%, #d93a86 82%, #e0574c 100%); box-shadow: 0 14px 34px -12px rgba(170, 30, 200, 0.7); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+[dir="rtl"] .ot-btn { background: linear-gradient(260deg, #3a12b8 0%, #9a1fd6 46%, #d93a86 82%, #e0574c 100%); }
+.ot-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.ot-btn::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 0 3px rgba(255, 190, 240, 0.9), 0 0 34px 10px rgba(255, 110, 210, 0.6); opacity: 0; pointer-events: none; }
+.ot.is-armed.is-live .ot-btn::after { animation: otPulse 1.9s 3.1s ease-out 2; }
+.ot-arrow { width: 24px; height: 24px; flex: none; }
+
+@keyframes otPulse { 0% { opacity: 0; transform: scale(0.985); } 28% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.035); } }
+
+@media (min-width: 900px) {
+  .ot-in { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); align-items: center; gap: 32px; padding-block: calc(var(--ot-wave) - 8px) 122px; }
+  .ot-crystals { order: 2; width: 100%; max-width: 470px; height: 290px; margin: 0; justify-self: end; }
+  .ot-crystal-start { width: 152px; inset-inline-start: 2%; top: 92px; }
+  .ot-crystal-business { width: 226px; left: 50%; top: 10px; margin-left: -113px; }
+  .ot-crystal-signature { width: 138px; inset-inline-end: 4%; top: 104px; }
+  .ot-copy { text-align: start; }
+  .ot-title { font-size: clamp(34px, 3.55vw, 50px); }
+  .ot-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 36px; }
+  .ot-price { justify-content: flex-start; }
+  .ot-btn { width: auto; min-height: 66px; padding: 0 32px; }
+}
+@media (max-width: 374px) {
+  .ot-price strong { font-size: 34px; }
+  .ot-price b { font-size: 16px; }
+}
