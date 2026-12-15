@@ -1,58 +1,67 @@
 "use client";
 
-import { ArrowUpRight } from "@/components/site/SiteIcons";
+import Image from "next/image";
 import { exactWithVat, formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
+
+const CRYSTALS = { start: [480, 442], business: [480, 370], signature: [480, 531] };
+const TONES = {
+  start: { fill: ["#1c1262", "#3d1293"], line: ["#6f7bff", "#b45cff", "#ff5fd2"] },
+  business: { fill: ["#2c0f5e", "#9a1795"], line: ["#ff5fc0", "#f07bff", "#ff4fb0"] },
+  signature: { fill: ["#34155e", "#6a3358"], line: ["#ffb36b", "#ffd7a1", "#ff8a5c"] },
+};
+
+function Outline({ id }) {
+  const { fill, line } = TONES[id];
+  return (
+    <svg className="tf-shape" data-shape aria-hidden="true">
+      <defs>
+        <linearGradient id={`tf-fill-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.15" stopColor={fill[0]} />
+          <stop offset="1" stopColor={fill[1]} />
+        </linearGradient>
+        <linearGradient id={`tf-line-${id}`} x1="0" y1="0" x2="1" y2="1">
+          {line.map((color, i) => <stop offset={i / 2} stopColor={color} key={color} />)}
+        </linearGradient>
+      </defs>
+      <path fill={`url(#tf-fill-${id})`} fillOpacity="0.88" stroke={line[1]} strokeOpacity="0.32" strokeWidth="1.5" />
+      {[[36, 0.035], [28, 0.045], [20, 0.06], [14, 0.09], [9.5, 0.18]].map(([size, opacity]) => (
+        <path data-lit fill="none" stroke={`url(#tf-line-${id})`} strokeWidth={size} strokeOpacity={opacity} key={size} />
+      ))}
+      <path data-lit fill="none" stroke={`url(#tf-line-${id})`} strokeWidth="5.5" />
+      <path data-lit fill="none" stroke="#fff" strokeWidth="1.8" strokeOpacity="0.85" />
+    </svg>
+  );
+}
 
 export default function PlanCards({ lang, vat = false, source }) {
   const t = pricing[lang];
   const price = (amount) => formatPrice(vat ? exactWithVat(amount) : amount, lang);
 
   return (
-    <ul className="pr-plans">
+    <ul className="tf-cards">
       {plans.map((plan) => {
         const text = t.plans[plan.id];
+        const [width, height] = CRYSTALS[plan.id];
         return (
-          <li className={`pr-plan${plan.featured ? " pr-plan-featured" : ""}`} key={plan.id}>
-            <div className="pr-plan-top">
-              <h3 className="pr-plan-name" lang="en">{text.name}</h3>
-              {plan.featured && <span className="pr-plan-tag">{t.recommended}</span>}
-            </div>
-            <p className="pr-plan-desc">{text.desc}</p>
-
-            <dl className="pr-plan-prices">
-              <div className="pr-plan-setup">
-                <dt>{t.setup}</dt>
-                <dd>
-                  {plan.from && <small>{t.from} </small>}
-                  {price(plan.setup)}
-                </dd>
-              </div>
-              <div className="pr-plan-monthly">
-                <dt>{t.bill.steps[2].what}</dt>
-                <dd>
-                  {plan.from && <small>{t.from} </small>}
-                  {price(plan.monthly)} <small>{t.perMonth}</small>
-                </dd>
-              </div>
-            </dl>
-
-            <ul className="pr-plan-features">
-              {text.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
+          <li className={`tf-card tf-card-${plan.id}`} data-card key={plan.id}>
+            <Outline id={plan.id} />
+            <span className="tf-crystal" data-crystal aria-hidden="true">
+              <Image src={`/images/tarifs/cristal-${plan.id}.webp`} alt="" width={width} height={height} sizes="240px" />
+            </span>
+            <h2 className="tf-name" lang="en">{text.name}</h2>
+            <p className="tf-desc">{text.desc}</p>
+            <p className="tf-price">
+              <strong>{plan.from && <small>{t.from}{t.fromGap}</small>}{price(plan.setup)}</strong>
+              <span>{t.setupShort} + {price(plan.monthly)} {t.perMonth}</span>
+            </p>
+            <ul className="tf-features">
+              {text.features.map((feature) => <li key={feature}>{feature}</li>)}
             </ul>
-
-            <a
-              className={`pr-btn pr-plan-btn${plan.featured ? " pr-plan-btn-light" : " pr-plan-btn-line"}`}
-              href={waLink(t.planMessage(text.name))}
-              target="_blank"
-              rel="noopener"
-              onClick={() => track("plan_click", { lang, plan: plan.id, source })}
-            >
-              {t.choose} {text.name} <ArrowUpRight className="pr-btn-icon" />
+            <a className="tf-choose" href={waLink(t.planMessage(text.name))} target="_blank" rel="noopener" onClick={() => track("plan_click", { lang, plan: plan.id, source })}>
+              {t.choose} {text.name}
             </a>
           </li>
         );
