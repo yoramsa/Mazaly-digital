@@ -35,6 +35,7 @@ const nextConfig = {
     return [
       { source: "/plus", destination: "/#contact", permanent: true },
       { source: "/fr/plus", destination: "/fr#contact", permanent: true },
+      { source: "/en", destination: "/en/pricing", permanent: false },
       // anciennes adresses de la prévisualisation de la refonte
       { source: "/preview-refonte", destination: "/fr", permanent: false },
       { source: "/preview-refonte/he", destination: "/", permanent: false },

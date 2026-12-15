@@ -35,5 +35,5 @@ Mazaly Digital is a digital agency based in Tel Aviv, Israel, working with small
 
 - [עמוד הבית (עברית)](https://www.mazalydigital.com/)
 - [Page d'accueil (français)](https://www.mazalydigital.com/fr)
-- [מחירים](https://www.mazalydigital.com/mehirim) / [Tarifs](https://www.mazalydigital.com/fr/tarifs)
+- [מחירים](https://www.mazalydigital.com/mehirim) / [Tarifs](https://www.mazalydigital.com/fr/tarifs) / [Pricing](https://www.mazalydigital.com/en/pricing)
 - [תנאי מנוי](https://www.mazalydigital.com/legal/manuy) / [Conditions d'abonnement](https://www.mazalydigital.com/fr/legal/abonnement)

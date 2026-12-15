@@ -14,12 +14,12 @@ export const startingPrice = plans[0].setup;
 export const startingMonthly = plans[0].monthly;
 
 export const exactWithVat = (amount) => Math.round(amount * (100 + vatRatePercent)) / 100;
-export const withVat = (amount) => Math.round(amount * (1 + vatRatePercent / 100));
 export const firstYear = (setup, monthly) => setup + monthly * 12;
 
 export function formatPrice(amount, lang = "fr") {
+  const commas = lang !== "fr";
   const [whole, cents] = (Number.isInteger(amount) ? String(amount) : amount.toFixed(2)).split(".");
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, lang === "he" ? "," : "\u00a0");
-  const decimals = cents ? `${lang === "he" ? "." : ","}${cents}` : "";
-  return `${grouped}${decimals}\u00a0${currency}`;
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, commas ? "," : "\u00a0");
+  const decimals = cents ? `${commas ? "." : ","}${cents}` : "";
+  return lang === "en" ? `${currency}${grouped}${decimals}` : `${grouped}${decimals}\u00a0${currency}`;
 }
