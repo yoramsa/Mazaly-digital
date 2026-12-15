@@ -5,11 +5,14 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import SiteShell from "@/components/site/SiteShell";
 import SiteCreations from "@/components/site/SiteCreations";
+import LiveVitrine from "@/components/site/LiveVitrine";
 import PlanCards from "@/components/site/PlanCards";
 import { CarouselNav, useCarousel } from "@/components/site/Carousel";
 import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Video, Bulb, Bars } from "@/components/site/SiteIcons";
 import { homePath, siteContent, shellContent } from "@/lib/content.site";
 import { pricing, pricingPath } from "@/lib/content.pricing";
+import { vitrineLive } from "@/lib/content.vitrine";
+import { signMessage, usePersona } from "@/lib/persona";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
@@ -61,6 +64,7 @@ function OrbitRing({ side }) {
 export default function SiteHome({ lang, fontClass }) {
   const t = siteContent[lang];
   const shell = shellContent(lang);
+  const { name } = usePersona();
   const [openSignal, setOpenSignal] = useState(0);
   const formOpen = openSignal > 0;
   const formRef = useRef(null);
@@ -113,6 +117,8 @@ export default function SiteHome({ lang, fontClass }) {
             </div>
           </div>
         </section>
+
+        <LiveVitrine lang={lang} />
 
         <div className="pr-ticker" aria-hidden="true">
           <div className="pr-ticker-track">
@@ -213,7 +219,7 @@ export default function SiteHome({ lang, fontClass }) {
               <Image className="pr-banner-art pr-banner-rocket pr-only-mobile" src="/images/refonte/contact-rocket.webp" alt="" width={560} height={560} />
               <div className="pr-banner-copy">
                 <h2 className="pr-banner-title">
-                  <span>{t.contact.titleLine1}</span> <span>{t.contact.titleLine2}</span>
+                  <span>{t.contact.titleLine1}</span> <span dir="auto">{name ? vitrineLive[lang].contactFor(name) : t.contact.titleLine2}</span>
                 </h2>
                 <p className="pr-banner-lead">{t.contact.lead}</p>
               </div>
@@ -224,7 +230,7 @@ export default function SiteHome({ lang, fontClass }) {
                   </button>
                   <a
                     className="pr-wa-btn"
-                    href={waLink(t.contact.message)}
+                    href={waLink(signMessage(t.contact.message, name, lang))}
                     target="_blank"
                     rel="noopener"
                     onClick={() => track("whatsapp_click", { lang, source: "contact" })}

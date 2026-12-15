@@ -1,13 +1,16 @@
 "use client";
 
+import RollingPrice from "@/components/site/RollingPrice";
 import { ArrowUpRight } from "@/components/site/SiteIcons";
 import { formatPrice, plans, withVat } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
+import { signMessage, usePersona } from "@/lib/persona";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
 export default function PlanCards({ lang, vat = false, source }) {
   const t = pricing[lang];
+  const { name } = usePersona();
   const price = (amount) => formatPrice(vat ? withVat(amount) : amount, lang);
 
   return (
@@ -27,14 +30,14 @@ export default function PlanCards({ lang, vat = false, source }) {
                 <dt>{t.setup}</dt>
                 <dd>
                   {plan.from && <small>{t.from} </small>}
-                  {price(plan.setup)}
+                  <RollingPrice value={price(plan.setup)} />
                 </dd>
               </div>
               <div className="pr-plan-monthly">
                 <dt>{t.bill.steps[2].what}</dt>
                 <dd>
                   {plan.from && <small>{t.from} </small>}
-                  {price(plan.monthly)} <small>{t.perMonth}</small>
+                  <RollingPrice value={price(plan.monthly)} /> <small>{t.perMonth}</small>
                 </dd>
               </div>
             </dl>
@@ -47,7 +50,7 @@ export default function PlanCards({ lang, vat = false, source }) {
 
             <a
               className={`pr-btn pr-plan-btn${plan.featured ? " pr-plan-btn-light" : " pr-plan-btn-line"}`}
-              href={waLink(t.planMessage(text.name))}
+              href={waLink(signMessage(t.planMessage(text.name), name, lang))}
               target="_blank"
               rel="noopener"
               onClick={() => track("plan_click", { lang, plan: plan.id, source })}

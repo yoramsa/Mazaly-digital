@@ -6,6 +6,7 @@ import SiteEffects from "@/components/site/SiteEffects";
 import SiteDock from "@/components/site/SiteDock";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import { ArrowUpRight, Chevron, Burger, Close } from "@/components/site/SiteIcons";
+import { signMessage, usePersona } from "@/lib/persona";
 import { waLink } from "@/lib/site";
 
 // Le bouton WhatsApp flottant s'efface quand une zone marquée data-wa-hide est visible
@@ -60,6 +61,8 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
+  const { name, tint } = usePersona();
+  const whatsappMessage = signMessage(shell.whatsappMessage, name, lang);
   const dockItems = shell.nav.map((item, i) => ({ id: item.id, num: String(i + 1).padStart(2, "0"), label: item.label, short: item.label }));
   const inQuietZone = useHideFloatingButton();
   const scrolledAway = useScrollAway();
@@ -90,16 +93,17 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
   }, []);
 
   return (
-    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""} ${fontClass}`}>
+    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""} ${fontClass}`} data-tint={tint}>
       <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       <SiteEffects />
-      <WhatsappFloat lang={lang} message={shell.whatsappMessage} />
+      <WhatsappFloat lang={lang} message={whatsappMessage} />
 
       <header className="pr-header">
         <div className="pr-wrap pr-header-in">
           <a className="pr-brand" href={sectionHref("accueil")} aria-label={shell.a11y.home}>
             <Image className="pr-brand-mark" src="/logo-mark.png" alt="" width={44} height={44} priority unoptimized />
             <span className="pr-brand-name" dir="ltr">MAZALY<br />DIGITAL</span>
+            {name && <span className="pr-brand-guest"><i aria-hidden="true">×</i><span dir="auto">{name}</span></span>}
           </a>
 
           <SiteDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} />
@@ -150,7 +154,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
                   {item.label}
                 </a>
               ))}
-              <a className="pr-btn pr-btn-primary pr-menu-cta" href={waLink(shell.whatsappMessage)}>
+              <a className="pr-btn pr-btn-primary pr-menu-cta" href={waLink(whatsappMessage)}>
                 {shell.ctaLabel} <ArrowUpRight className="pr-btn-icon" />
               </a>
             </div>

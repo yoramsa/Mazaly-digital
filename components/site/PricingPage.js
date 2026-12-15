@@ -1,82 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Bill from "@/components/site/Bill";
 import PlanCards from "@/components/site/PlanCards";
 import SiteShell from "@/components/site/SiteShell";
 import { ArrowRight, WhatsApp } from "@/components/site/SiteIcons";
-import { exactWithVat, firstYear, formatPrice, plans } from "@/data/plans";
 import { pricing, pricingPath } from "@/lib/content.pricing";
 import { homePath, legalPath, shellContent } from "@/lib/content.site";
+import { signMessage, usePersona } from "@/lib/persona";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
-
-function Bill({ lang, vat }) {
-  const t = pricing[lang];
-  const [planId, setPlanId] = useState("business");
-  const plan = plans.find((p) => p.id === planId);
-  const name = t.plans[planId].name;
-  const value = (amount) => (vat ? exactWithVat(amount) : amount);
-  const price = (amount) => formatPrice(amount, lang);
-
-  const half = price(value(plan.setup / 2));
-  const amounts = { order: half, launch: half, monthly: `${price(value(plan.monthly))} ${t.perMonth}` };
-
-  return (
-    <section className="pr-bill-section">
-      <div className="pr-wrap pr-bill-grid">
-        <div className="pr-bill-intro">
-          <h2 className="pr-bill-title">{t.bill.title}</h2>
-          <p className="pr-bill-lead">{t.bill.lead}</p>
-          <div className="pr-bill-tabs" role="group" aria-label={t.bill.tabs}>
-            {plans.map((p) => (
-              <button type="button" className="pr-bill-tab" aria-pressed={p.id === planId} onClick={() => setPlanId(p.id)} key={p.id}>
-                {t.plans[p.id].name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="pr-bill" aria-live="polite">
-          <p className="pr-bill-head">
-            <span>{t.bill.head}</span>
-            <span>{vat ? t.vatOn : t.vatOff}</span>
-          </p>
-          <p className="pr-bill-line">
-            <span>{t.bill.creation(name)}</span>
-            <b>{price(value(plan.setup))}</b>
-          </p>
-          <ol className="pr-bill-steps">
-            {t.bill.steps.map((step) => (
-              <li key={step.id}>
-                <span className="pr-bill-when">{step.when}</span>
-                <span className="pr-bill-what">{step.what}</span>
-                <b>{amounts[step.id]}</b>
-              </li>
-            ))}
-          </ol>
-          <p className="pr-bill-total">
-            <span>{t.bill.year}</span>
-            <b>{price(value(firstYear(plan.setup, plan.monthly)))}</b>
-          </p>
-          {plan.from && <p className="pr-bill-note">{t.bill.fromNote}</p>}
-          <a
-            className="pr-btn pr-btn-primary pr-bill-btn"
-            href={waLink(t.planMessage(name))}
-            target="_blank"
-            rel="noopener"
-            onClick={() => track("plan_click", { lang, plan: planId, source: "bill" })}
-          >
-            {t.bill.cta(name)}
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export default function PricingPage({ lang, fontClass }) {
   const t = pricing[lang];
   const [vat, setVat] = useState(false);
+  const { name } = usePersona();
 
   return (
     <SiteShell lang={lang} shell={shellContent(lang)} homeHref={homePath[lang]} switchHref={pricingPath} fontClass={fontClass} variant="pricing">
@@ -141,7 +79,7 @@ export default function PricingPage({ lang, fontClass }) {
             <h2 className="pr-ask-title">{t.ctaTitle}</h2>
             <p className="pr-ask-text">{t.ctaText}</p>
           </div>
-          <a className="pr-wa-btn pr-ask-btn" href={waLink(t.ctaMessage)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { lang, source: "pricing" })}>
+          <a className="pr-wa-btn pr-ask-btn" href={waLink(signMessage(t.ctaMessage, name, lang))} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { lang, source: "pricing" })}>
             <WhatsApp /> {t.ctaButton}
           </a>
         </section>
