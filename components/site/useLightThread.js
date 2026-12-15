@@ -151,7 +151,7 @@ export function useLightThread(stageRef) {
       } else {
         const a = rtl ? w - 7 : 7;
         const b = rtl ? 7 : w - 7;
-        path = [...ride.slice(0, -1), [a, first.top - 34], [a, first.top + 60], [a, first.bottom - 40]];
+        path = [...ride, [a, first.top - 34], [a, first.top + 60], [a, first.bottom - 40]];
         let side = a;
         rects.forEach((r, i) => {
           const next = rects[i + 1];
@@ -180,7 +180,7 @@ export function useLightThread(stageRef) {
         return [p.x, p.y, l];
       });
       waveEnd = 0;
-      const rideLast = ride[ride.length - (wide ? 1 : 2)];
+      const rideLast = ride[ride.length - 1];
       waveEnd = samples.reduce((best, s) => (Math.hypot(s[0] - rideLast[0], s[1] - rideLast[1]) < best[0] ? [Math.hypot(s[0] - rideLast[0], s[1] - rideLast[1]), s[2]] : best), [1e9, 0])[1];
       area = { top: first.top, bottom: lastCard.bottom };
       windows = rects.map((r) => {
