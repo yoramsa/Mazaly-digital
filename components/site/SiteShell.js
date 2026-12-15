@@ -164,6 +164,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
         <div className="pr-wrap pr-footer-in">
           <a className="pr-footer-brand" href={sectionHref("accueil")} dir="ltr">© 2026 Mazaly Digital</a>
           <nav className="pr-footer-legal" aria-label={shell.a11y.legal}>
+            <a href={shell.pricingLink.href}>{shell.pricingLink.label}</a>
             {shell.links.map((link) => (
               <a href={link.href} key={link.key}>{link.label}</a>
             ))}

@@ -1,6 +1,7 @@
 import "../globals.css";
 import "../site.css";
 import { siteUrl, contactEmail, googleSiteVerification } from "@/lib/site";
+import { startingPrice } from "@/data/plans";
 
 const title = "בניית אתרים ופתרונות AI לעסקים | מזלי דיגיטל";
 const shareTitle = "מזלי דיגיטל — השאפתנות שלכם ראויה ליותר מסתם אתר אינטרנט";
@@ -67,7 +68,7 @@ const jsonLd = {
       contactPoint: { "@type": "ContactPoint", telephone: "+972-54-567-0414", contactType: "customer service", availableLanguage: ["Hebrew", "French"] },
       image: `${siteUrl}/og-image.png`,
       logo: `${siteUrl}/icon-512.png`,
-      priceRange: "999+ ILS",
+      priceRange: `${startingPrice}+ ILS`,
       areaServed: { "@type": "Country", name: "ישראל" },
       address: { "@type": "PostalAddress", addressLocality: "תל אביב", addressCountry: "IL" },
       knowsLanguage: ["he", "fr"],

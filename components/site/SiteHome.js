@@ -5,9 +5,11 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import SiteShell from "@/components/site/SiteShell";
 import SiteCreations from "@/components/site/SiteCreations";
+import PlanCards from "@/components/site/PlanCards";
 import { CarouselNav, useCarousel } from "@/components/site/Carousel";
 import { ArrowRight, ArrowUpRight, Play, WhatsApp, Monitor, Layers, Gamepad, Video, Bulb, Bars } from "@/components/site/SiteIcons";
 import { homePath, siteContent, shellContent } from "@/lib/content.site";
+import { pricing, pricingPath } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
@@ -188,6 +190,19 @@ export default function SiteHome({ lang, fontClass }) {
                 );
               })}
             </ol>
+          </div>
+        </section>
+
+        <section className="pr-offers" id="tarifs">
+          <div className="pr-wrap">
+            <div className="pr-head rv">
+              <h2 className="pr-h2">{pricing[lang].homeTitle}</h2>
+              <a className="pr-offers-link" href={pricingPath[lang]}>
+                {pricing[lang].homeAside} <ArrowRight className="pr-btn-icon" />
+              </a>
+            </div>
+            <PlanCards lang={lang} source="home" />
+            <p className="pr-vat-note">{pricing[lang].vatNoteOff}</p>
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 import "../globals.css";
 import "../site.css";
 import { siteUrl, contactEmail, googleSiteVerification } from "@/lib/site";
+import { startingPrice } from "@/data/plans";
 
 const title = "Création de sites internet & IA en Israël | Mazaly Digital";
 const shareTitle = "Mazaly Digital — Votre ambition mérite plus qu'un simple site web";
@@ -67,7 +68,7 @@ const jsonLd = {
       contactPoint: { "@type": "ContactPoint", telephone: "+972-54-567-0414", contactType: "customer service", availableLanguage: ["French", "Hebrew"] },
       image: `${siteUrl}/og-image.png`,
       logo: `${siteUrl}/icon-512.png`,
-      priceRange: "999+ ILS",
+      priceRange: `${startingPrice}+ ILS`,
       areaServed: { "@type": "Country", name: "Israël" },
       address: { "@type": "PostalAddress", addressLocality: "Tel Aviv", addressCountry: "IL" },
       knowsLanguage: ["he", "fr"],

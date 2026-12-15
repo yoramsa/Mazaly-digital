@@ -24,5 +24,6 @@ npm run dev
 - `app/` — layout, metadata, JSON-LD, globals.css, API routes (`api/lead`, `api/chat`)
 - `components/` — קומפוננטות React (טופס ליד, כפתור וואטסאפ, עוזר צ'אט [לא מופעל כרגע], אפקטים)
 - `lib/` — תוכן (he/fr: שני השירותים), תצורת אתר, הקשר לעוזר הצ'אט
-- `data/plans.js` — קבועי מחיר (מטבע, אחוז מע״מ, מחיר פתיחה)
+- `data/plans.js` — מחירי החבילות, מע״מ, התחייבות ומבצע ההשקה (`launch.spotsLeft`)
+- `lib/content.pricing.js` — טקסטים של עמודי המחירים (`/mehirim`, `/fr/tarifs`)
 - `public/` — נכסים סטטיים (favicon, og-image, robots.txt, sitemap.xml, llms.txt)

@@ -15,13 +15,13 @@ Mazaly Digital is a digital agency based in Tel Aviv, Israel, working with small
 
 ## מחירים / Tarifs
 
-דמי הקמה חד-פעמיים ומנוי חודשי קבוע (אחסון, תחזוקה ושיפורים כלולים), לפני מע״מ:
+תשלום הקמה חד-פעמי ומנוי חודשי (אחסון, אבטחה, גיבויים ותיקון תקלות), לפני מע״מ (18%):
 
-- **ויטרינה** (Vitrine): הקמה 999 ₪, מנוי 150 ₪ לחודש.
-- **ויטרינה + AI** (Vitrine + IA): הקמה 4,999 ₪, מנוי 400 ₪ לחודש, כולל סוכן AI בוואטסאפ (עד 500 שיחות בחודש).
-- **במה מלאה** (Scène complète): הצעת מחיר בהתאמה אישית, מנוי החל מ-400 ₪ לחודש.
+- **Start** (עמוד אחד / une page): הקמה 2,490 ₪, מנוי 149 ₪ לחודש.
+- **Business** (אתר עד 6 עמודים עם אזור ניהול / site jusqu'à 6 pages avec administration): הקמה 4,990 ₪, מנוי 249 ₪ לחודש. מבצע השקה ל-3 הלקוחות הראשונים: הקמה 3,900 ₪ בתמורה להמלצת וידאו.
+- **Signature** (חנות, הזמנות או פיתוח בהתאמה / boutique, réservation ou sur mesure): הקמה החל מ-7,990 ₪, מנוי החל מ-349 ₪ לחודש.
 
-התחייבות ל-12 חודשים; סיום מוקדם כרוך בעמלה בשווי 3 חודשי מנוי.
+שינויים לאחר העלייה לאוויר: 250 ₪ לשעה. התחייבות ל-12 חודשים; סיום מוקדם כרוך בעמלה בשווי 3 חודשי מנוי.
 
 ## עובדות מהירות / Faits
 
@@ -33,6 +33,7 @@ Mazaly Digital is a digital agency based in Tel Aviv, Israel, working with small
 
 ## קישורים / Liens
 
-- [עמוד הבית (עברית)](https://mazaly-digital.vercel.app/)
-- [Page d'accueil (français)](https://mazaly-digital.vercel.app/fr)
-- [תנאי מנוי](https://mazaly-digital.vercel.app/legal/manuy) / [Conditions d'abonnement](https://mazaly-digital.vercel.app/fr/legal/abonnement)
+- [עמוד הבית (עברית)](https://www.mazalydigital.com/)
+- [Page d'accueil (français)](https://www.mazalydigital.com/fr)
+- [מחירים](https://www.mazalydigital.com/mehirim) / [Tarifs](https://www.mazalydigital.com/fr/tarifs)
+- [תנאי מנוי](https://www.mazalydigital.com/legal/manuy) / [Conditions d'abonnement](https://www.mazalydigital.com/fr/legal/abonnement)

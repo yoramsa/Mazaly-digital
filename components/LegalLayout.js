@@ -6,7 +6,7 @@ import { siteUrl } from "@/lib/site";
 
 const HOME_LABEL = { he: "דף הבית", fr: "Accueil" };
 
-export default function LegalLayout({ lang = "he", homeHref = "/", path, title, children }) {
+export default function LegalLayout({ lang = "he", homeHref = "/", path, title, updated, children }) {
   const t = siteContent[lang];
   const slug = (path || "").split("/").filter(Boolean).pop();
   const other = lang === "fr" ? "he" : "fr";
@@ -37,7 +37,7 @@ export default function LegalLayout({ lang = "he", homeHref = "/", path, title, 
               </a>
               <p className="pr-eyebrow">{t.legalShell.eyebrow}</p>
               <h1 className="pr-legal-title">{title}</h1>
-              <p className="pr-legal-updated">{t.legalShell.updated}</p>
+              <p className="pr-legal-updated">{updated || t.legalShell.updated}</p>
             </div>
           </header>
 
