@@ -84,16 +84,27 @@
 .pr-menu:not(.is-open) .pr-menu-ribbon { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 .pr-menu.is-open .pr-menu-link { opacity: 1; transform: none; transition: opacity 0.15s ease calc(0.15s + var(--i) * 0.03s), transform 0.15s cubic-bezier(0.2, 0.7, 0.3, 1) calc(0.15s + var(--i) * 0.03s); }
 .pr-menu.is-open .pr-menu-cta { opacity: 1; transform: none; transition: opacity 0.1s ease 0.4s, transform 0.1s ease-out 0.4s; }
-.pr-menu-open .pr-header::before { background: var(--pr-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.pr-menu-open .pr-burger { margin-inline-start: 4px; border-inline-start: 1px solid rgba(139, 44, 245, 0.4); }
-.pr-menu-open .wa-dock, .pr-menu-open .mz-dock { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
-@media (min-width: 560px) {
+@media (max-width: 759px) {
+  .pr-menu-open .pr-header::before { background: var(--pr-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pr-menu-open .pr-burger { margin-inline-start: 4px; border-inline-start: 1px solid rgba(139, 44, 245, 0.4); }
+  .pr-menu-open .wa-dock, .pr-menu-open .mz-dock { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, visibility 0s linear 0.15s; }
+}
+@media (min-width: 560px) and (max-width: 759px) {
   .pr-menu-ribbon { inset-inline-end: 3%; height: 90%; }
   .pr-menu-link { width: min(56%, 460px); }
 }
-@media (min-width: 1024px) {
-  .pr-menu-ribbon { inset-inline-end: 12%; height: 96%; top: 0; }
-  .pr-menu-nav { justify-content: center; min-height: 100%; padding-block: 16px 40px; }
+@media (min-width: 760px) {
+  .pr-menu { height: auto; max-height: calc(100dvh - 69px); overflow-y: auto; border-top: 1px solid var(--pr-line); background: var(--pr-bg); box-shadow: 0 30px 50px -30px rgba(60, 20, 110, 0.3); transition: none; }
+  .pr-menu.is-open { animation: prDrop 0.25s ease both; transition: none; }
+  .pr-menu::before, .pr-menu-stage, .pr-menu-go { display: none; }
+  .pr-menu-scroll { position: static; overflow: visible; }
+  .pr-menu-nav { padding-block: 8px 26px; }
+  .pr-menu .pr-menu-link { width: auto; border-bottom-color: var(--pr-line); font-size: 22px; opacity: 1; transform: none; transition: none; }
+  .pr-menu .pr-menu-row { align-items: baseline; gap: 12px; margin: 0; padding: 15px 0; border-radius: 0; background: none; line-height: normal; }
+  .pr-menu .pr-menu-link.is-active { color: var(--pr-title); }
+  .pr-menu .pr-menu-link.is-active .pr-menu-row { background: none; }
+  .pr-menu .pr-menu-link .pr-nav-num { min-width: 0; font-size: 14px; }
+  .pr-menu .pr-menu-cta { margin-top: 22px; opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- Barre de navigation numérotée (version claire du dock de l'ancien site) ---------- */
@@ -524,7 +535,7 @@
   .pr-twinkle, .pr-play-circle::after { display: none; }
   .pr-btn-primary::after { display: none; }
   .pr-js .pr-hj-device, .pr-js .pr-hj-stage.in .pr-hj-device { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
-  .pr-in, .pr-hero-visual, .pr-hero-float, .pr-orbit-spin, .pr-accent, .pr-lang-menu, .pr-ticker-track { animation: none !important; }
+  .pr-in, .pr-hero-visual, .pr-hero-float, .pr-orbit-spin, .pr-accent, .pr-menu, .pr-lang-menu, .pr-ticker-track { animation: none !important; }
   .pr-js .rv { opacity: 1; transform: none; transition: none; }
   .pr-card, .pr-card-art, .pr-card-go, .pr-work, .pr-work::after, .pr-work-media img, .pr-btn, .pr-aside-arrow, .pr-dot::before, .pr-back, .pr-legal-others a { transition: none !important; }
   .pr-root .wa-float { transition: none; }
