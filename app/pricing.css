@@ -122,7 +122,7 @@
 .tf-features li { position: relative; padding-inline-start: 32px; }
 .tf-features li::before { content: ""; position: absolute; inset-inline-start: 5px; top: 0.1em; width: 8px; height: 14px; border: solid #fff; border-width: 0 2.6px 2.6px 0; transform: rotate(42deg); }
 .tf-card-signature .tf-features li::before { border-color: #ffd79c; }
-.tf-choose { display: grid; place-items: center; min-height: 52px; margin-top: auto; border: 1.5px solid rgba(255, 255, 255, 0.62); border-radius: 999px; background: rgba(20, 4, 48, 0.28); color: #fff; font-size: 16.5px; font-weight: 700; text-decoration: none; transition: background 0.25s, color 0.25s; }
+.tf-choose { display: grid; place-items: center; width: 100%; padding: 0; font-family: inherit; cursor: pointer; min-height: 52px; margin-top: auto; border: 1.5px solid rgba(255, 255, 255, 0.62); border-radius: 999px; background: rgba(20, 4, 48, 0.28); color: #fff; font-size: 16.5px; font-weight: 700; text-decoration: none; transition: background 0.25s, color 0.25s; }
 .tf-choose:active { background: #fff; color: #3d1293; }
 .tf-stage :focus-visible { outline-color: #fff; }
 

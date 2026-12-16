@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
+import CallbackDialog from "@/components/site/CallbackDialog";
 import { exactWithVat, formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
-import { waLink } from "@/lib/site";
 
 const CRYSTALS = { start: [639, 588], business: [753, 578], signature: [590, 655] };
 const TONES = {
@@ -38,9 +39,17 @@ function Outline({ id }) {
 
 export default function PlanCards({ lang, vat = false, source }) {
   const t = pricing[lang];
+  const [picked, setPicked] = useState(null);
   const price = (amount) => formatPrice(vat ? exactWithVat(amount) : amount, lang);
 
+  function pick(event, plan) {
+    const box = event.currentTarget.getBoundingClientRect();
+    setPicked({ id: plan.id, origin: { x: box.left + box.width / 2, y: box.top + box.height / 2 } });
+    track("plan_click", { lang, plan: plan.id, source });
+  }
+
   return (
+    <>
     <ul className="tf-cards">
       {plans.map((plan) => {
         const text = t.plans[plan.id];
@@ -60,12 +69,26 @@ export default function PlanCards({ lang, vat = false, source }) {
             <ul className="tf-features">
               {text.features.map((feature) => <li key={feature}>{feature}</li>)}
             </ul>
-            <a className="tf-choose" href={waLink(t.planMessage(text.name))} target="_blank" rel="noopener" onClick={() => track("plan_click", { lang, plan: plan.id, source })}>
+            <button className="tf-choose" type="button" aria-haspopup="dialog" onClick={(event) => pick(event, plan)}>
               {t.choose} {text.name}
-            </a>
+            </button>
           </li>
         );
       })}
     </ul>
+    {picked && (
+      <CallbackDialog
+        key={picked.id}
+        lang={lang}
+        planId={picked.id}
+        planName={t.plans[picked.id].name}
+        crystal={CRYSTALS[picked.id]}
+        tone={TONES[picked.id]}
+        origin={picked.origin}
+        source={source}
+        onClose={() => setPicked(null)}
+      />
+    )}
+    </>
   );
 }

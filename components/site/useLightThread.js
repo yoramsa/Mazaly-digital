@@ -37,7 +37,7 @@ function curve(points) {
   return d;
 }
 
-function cardPath(w, h, index, rtl, soft) {
+export function cardPath(w, h, index, rtl, soft) {
   const k = soft ? 0.5 : 1;
   const [tl, tr, br, bl] = SKEW[index];
   let corners = [
