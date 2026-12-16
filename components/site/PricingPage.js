@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import "@/app/pricing.css";
-import PlanCards from "@/components/site/PlanCards";
+import PlanCards, { CRYSTALS, TONES } from "@/components/site/PlanCards";
+import CallbackDialog from "@/components/site/CallbackDialog";
 import { useLightThread } from "@/components/site/useLightThread";
 import SiteShell from "@/components/site/SiteShell";
 import { ArrowRight, WhatsApp } from "@/components/site/SiteIcons";
@@ -13,7 +14,12 @@ import { homePath, shellContent } from "@/lib/content.site";
 import { track } from "@/lib/analytics";
 import { waLink } from "@/lib/site";
 
-function Bill({ lang, vat }) {
+function originOf(event) {
+  const box = event.currentTarget.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+}
+
+function Bill({ lang, vat, onAsk }) {
   const t = pricing[lang];
   const [planId, setPlanId] = useState("business");
   const plan = plans.find((p) => p.id === planId);
@@ -62,15 +68,17 @@ function Bill({ lang, vat }) {
             <b>{price(value(firstYear(plan.setup, plan.monthly)))}</b>
           </p>
           {plan.from && <p className="pr-bill-note">{t.bill.fromNote}</p>}
-          <a
+          <button
+            type="button"
             className="pr-btn pr-btn-primary pr-bill-btn"
-            href={waLink(t.planMessage(name))}
-            target="_blank"
-            rel="noopener"
-            onClick={() => track("plan_click", { lang, plan: planId, source: "bill" })}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              track("plan_click", { lang, plan: planId, source: "bill" });
+              onAsk({ planId, source: "bill", origin: originOf(event) });
+            }}
           >
             {t.bill.cta(name)}
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -98,6 +106,7 @@ export default function PricingPage({ lang, fontClass }) {
   const [vat, setVat] = useState(false);
   const shell = { ...(lang === "en" ? englishShell : shellContent(lang)), languages: pricingLanguages };
   const stageRef = useRef(null);
+  const [ask, setAsk] = useState(null);
   useLightThread(stageRef);
   const rate = formatPrice(vat ? exactWithVat(hourlyRate) : hourlyRate, lang);
 
@@ -172,14 +181,23 @@ export default function PricingPage({ lang, fontClass }) {
                   </li>
                 ))}
               </ul>
-              <a className="tf-cta" data-pulse href={waLink(shell.whatsappMessage)} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { lang, source: "pricing-cta" })}>
+              <button
+                type="button"
+                className="tf-cta"
+                data-pulse
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  track("project_click", { lang, source: "pricing-cta" });
+                  setAsk({ planId: null, source: "pricing-cta", origin: originOf(event) });
+                }}
+              >
                 {shell.ctaLabel} <ArrowRight className="tf-cta-arrow" />
-              </a>
+              </button>
             </div>
           </div>
         </section>
 
-        <Bill lang={lang} vat={vat} />
+        <Bill lang={lang} vat={vat} onAsk={setAsk} />
 
         <section className="pr-scope">
           <div className="pr-wrap pr-scope-grid">
@@ -227,6 +245,19 @@ export default function PricingPage({ lang, fontClass }) {
           </a>
         </section>
       </main>
+      {ask && (
+        <CallbackDialog
+          key={`${ask.source}-${ask.planId}`}
+          lang={lang}
+          planId={ask.planId}
+          planName={ask.planId ? t.plans[ask.planId].name : null}
+          crystal={CRYSTALS[ask.planId || "business"]}
+          tone={TONES[ask.planId || "business"]}
+          origin={ask.origin}
+          source={ask.source}
+          onClose={() => setAsk(null)}
+        />
+      )}
     </SiteShell>
   );
 }

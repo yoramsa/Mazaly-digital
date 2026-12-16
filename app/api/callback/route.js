@@ -61,7 +61,7 @@ export async function POST(req) {
   const firstName = cleanFirstName(data.firstName);
   const phone = normalizePhone(data.phone, lang);
   const comment = cleanComment(data.comment);
-  if (!plan || !firstName || !phone) return fail("invalid_fields", 400);
+  if ((!plan && data.plan !== "project") || !firstName || !phone) return fail("invalid_fields", 400);
   if (limited("phone", phone)) return fail("rate_limited", 429);
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -72,7 +72,7 @@ export async function POST(req) {
     return fail("email_not_configured", 503);
   }
 
-  const planName = pricing.fr.plans[plan.id].name;
+  const planName = plan ? pricing.fr.plans[plan.id].name : "Projet (sans formule)";
   const message = {
     from,
     to,

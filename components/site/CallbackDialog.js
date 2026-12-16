@@ -54,7 +54,8 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [sent, setSent] = useState(null);
-  const index = plans.findIndex((plan) => plan.id === planId);
+  const look = planId || "business";
+  const index = plans.findIndex((plan) => plan.id === look);
   const rtl = lang === "he";
 
   const outline = useCallback(() => {
@@ -199,14 +200,14 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
       const res = await fetch("/api/callback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: planId, firstName, phone, comment: values.comment, lang, website: values.website, elapsed: Math.round(performance.now() - openedAt.current) }),
+        body: JSON.stringify({ plan: planId || "project", firstName, phone, comment: values.comment, lang, website: values.website, elapsed: Math.round(performance.now() - openedAt.current) }),
         signal: AbortSignal.timeout ? AbortSignal.timeout(24000) : undefined,
       });
       const body = await res.json().catch(() => null);
       if (res.ok && body?.ok === true) next = "success";
       else if (res.status === 429) next = "limited";
     } catch {}
-    if (next === "success") track("callback_submit", { lang, plan: planId, source });
+    if (next === "success") track("callback_submit", { lang, plan: planId || "project", source });
     else locked.current = false;
     if (!alive.current) return;
     if (next === "success") {
@@ -249,7 +250,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
       onPointerDown={(event) => event.target.hasAttribute("data-veil") && close()}
     >
       <div className="cb-scroll" data-veil>
-        <div className={`cb-panel cb-${planId}`} ref={panelRef} tabIndex={-1}>
+        <div className={`cb-panel cb-${look}`} ref={panelRef} tabIndex={-1}>
           <svg className="cb-shape cb-fill" aria-hidden="true">
             <defs>
               <linearGradient id="cb-fill" x1="0" y1="0" x2="0" y2="1">
@@ -270,7 +271,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
             <path data-runner stroke="#fff" strokeWidth="5" />
           </svg>
           <span className="cb-crystal" aria-hidden="true">
-            <Image src={`/images/tarifs/cristal-${planId}.webp`} alt="" width={crystal[0]} height={crystal[1]} sizes="(max-width: 899px) 240px, 440px" quality={90} />
+            <Image src={`/images/tarifs/cristal-${look}.webp`} alt="" width={crystal[0]} height={crystal[1]} sizes="(max-width: 899px) 240px, 440px" quality={90} />
           </span>
           <button className="cb-close" type="button" aria-label={t.close} onClick={close}><Close /></button>
 
@@ -287,8 +288,8 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
             </div>
           ) : (
             <form className="cb-form" onSubmit={submit} noValidate>
-              <p className="cb-selected">{t.selected}</p>
-              <h2 className="cb-plan" id="cb-plan" lang="en">{planName}</h2>
+              {planId && <p className="cb-selected">{t.selected}</p>}
+              <h2 className="cb-plan" id="cb-plan" lang={planId ? "en" : lang}>{planName || t.project}</h2>
               {input("firstName", nameRef, { type: "text", autoComplete: "given-name", autoCapitalize: "words", maxLength: 50, enterKeyHint: "next" })}
               {input("phone", phoneRef, { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", maxLength: 30, enterKeyHint: "send" })}
               <div className="cb-field">

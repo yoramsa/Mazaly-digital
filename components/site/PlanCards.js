@@ -7,8 +7,8 @@ import { exactWithVat, formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 
-const CRYSTALS = { start: [639, 588], business: [753, 578], signature: [590, 655] };
-const TONES = {
+export const CRYSTALS = { start: [639, 588], business: [753, 578], signature: [590, 655] };
+export const TONES = {
   start: { fill: ["#1c1262", "#3d1293"], line: ["#6f7bff", "#b45cff", "#ff5fd2"] },
   business: { fill: ["#2c0f5e", "#9a1795"], line: ["#ff5fc0", "#f07bff", "#ff4fb0"] },
   signature: { fill: ["#34155e", "#6a3358"], line: ["#ffb36b", "#ffd7a1", "#ff8a5c"] },
