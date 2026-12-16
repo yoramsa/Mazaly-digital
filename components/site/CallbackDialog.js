@@ -8,7 +8,7 @@ import { cardPath } from "@/components/site/useLightThread";
 import { plans } from "@/data/plans";
 import { track } from "@/lib/analytics";
 import { callback } from "@/lib/content.callback";
-import { cleanFirstName, normalizePhone } from "@/lib/phone";
+import { cleanFirstName, COMMENT_MAX, normalizePhone } from "@/lib/phone";
 import { waLink, whatsappDisplay } from "@/lib/site";
 
 const GLOW = [[34, 0.04], [24, 0.06], [15, 0.11], [9.5, 0.2], [5.5, 1]];
@@ -50,7 +50,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
   const locked = useRef(false);
   const alive = useRef(true);
   const moving = useRef(false);
-  const [values, setValues] = useState({ firstName: "", phone: "", website: "" });
+  const [values, setValues] = useState({ firstName: "", phone: "", comment: "", website: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [sent, setSent] = useState(null);
@@ -199,7 +199,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
       const res = await fetch("/api/callback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: planId, firstName, phone, lang, website: values.website, elapsed: Math.round(performance.now() - openedAt.current) }),
+        body: JSON.stringify({ plan: planId, firstName, phone, comment: values.comment, lang, website: values.website, elapsed: Math.round(performance.now() - openedAt.current) }),
         signal: AbortSignal.timeout ? AbortSignal.timeout(24000) : undefined,
       });
       const body = await res.json().catch(() => null);
@@ -291,6 +291,10 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
               <h2 className="cb-plan" id="cb-plan" lang="en">{planName}</h2>
               {input("firstName", nameRef, { type: "text", autoComplete: "given-name", autoCapitalize: "words", maxLength: 50, enterKeyHint: "next" })}
               {input("phone", phoneRef, { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", maxLength: 30, enterKeyHint: "send" })}
+              <div className="cb-field">
+                <label htmlFor="cb-comment">{t.comment} <small>({t.optional})</small></label>
+                <textarea id="cb-comment" name="comment" rows={2} maxLength={COMMENT_MAX} value={values.comment} onChange={field("comment")} readOnly={sending} />
+              </div>
               <input className="cb-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={field("website")} />
               <div className="cb-alert" role="alert">
                 {(status === "error" || status === "limited") && (

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
-import { cleanFirstName, normalizePhone } from "@/lib/phone";
+import { cleanComment, cleanFirstName, normalizePhone } from "@/lib/phone";
 
 const LANGS = { fr: "français", he: "hébreu", en: "anglais" };
 const MIN_FILL_MS = 1200;
@@ -48,7 +48,7 @@ export async function POST(req) {
   let data;
   try {
     const body = await req.text();
-    if (body.length > 2000) return fail("too_large", 413);
+    if (body.length > 4000) return fail("too_large", 413);
     data = JSON.parse(body);
   } catch {
     return fail("invalid_json", 400);
@@ -60,6 +60,7 @@ export async function POST(req) {
   const plan = plans.find((p) => p.id === data.plan);
   const firstName = cleanFirstName(data.firstName);
   const phone = normalizePhone(data.phone, lang);
+  const comment = cleanComment(data.comment);
   if (!plan || !firstName || !phone) return fail("invalid_fields", 400);
   if (limited("phone", phone)) return fail("rate_limited", 429);
 
@@ -76,7 +77,7 @@ export async function POST(req) {
     from,
     to,
     subject: `Nouveau prospect Mazaly Digital — ${planName}`,
-    text: [`Prénom : ${firstName}`, `Téléphone : ${phone}`, `Formule : ${planName}`, `Langue : ${LANGS[lang]}`].join("\n"),
+    text: [`Prénom : ${firstName}`, `Téléphone : ${phone}`, `Formule : ${planName}`, `Langue : ${LANGS[lang]}`, ...(comment ? [`\nCommentaire :\n${comment}`] : [])].join("\n"),
   };
   const key = `callback-${createHash("sha256").update(JSON.stringify(message)).digest("hex")}`;
 
