@@ -58,7 +58,7 @@ export default function PlanCards({ lang, vat = false, source }) {
           <li className={`tf-card tf-card-${plan.id}`} data-card key={plan.id}>
             <Outline id={plan.id} />
             <span className="tf-crystal" data-crystal aria-hidden="true">
-              <Image src={`/images/tarifs/cristal-${plan.id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 240px, 440px" quality={90} />
+              <Image src={`/images/tarifs/cristal-${plan.id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 240px, 440px" quality={82} loading="eager" fetchPriority="low" />
             </span>
             <h2 className="tf-name" lang="en">{text.name}</h2>
             <p className="tf-desc">{text.desc}</p>

@@ -271,7 +271,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
             <path data-runner stroke="#fff" strokeWidth="5" />
           </svg>
           <span className="cb-crystal" aria-hidden="true">
-            <Image src={`/images/tarifs/cristal-${look}.webp`} alt="" width={crystal[0]} height={crystal[1]} sizes="(max-width: 899px) 240px, 440px" quality={90} />
+            <Image src={`/images/tarifs/cristal-${look}.webp`} alt="" width={crystal[0]} height={crystal[1]} sizes="(max-width: 899px) 240px, 440px" quality={82} />
           </span>
           <button className="cb-close" type="button" aria-label={t.close} onClick={close}><Close /></button>
 

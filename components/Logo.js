@@ -4,10 +4,10 @@ export default function Logo() {
   return (
     <Image
       className="brand-mark"
-      src="/logo-md.png"
+      src="/logo-md.webp"
       alt=""
-      width={480}
-      height={269}
+      width={240}
+      height={135}
       aria-hidden="true"
     />
   );

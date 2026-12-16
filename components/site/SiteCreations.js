@@ -31,7 +31,7 @@ function WorkMedia({ item, sizes, priority }) {
       {live && Effect ? (
         <Effect item={item.vitrine} />
       ) : (
-        <Image src={item.image} alt={item.alt} fill sizes={sizes} quality={90} loading={priority ? "eager" : "lazy"} />
+        <Image src={item.image} alt={item.alt} fill sizes={sizes} quality={82} loading={priority ? "eager" : "lazy"} />
       )}
       <span className="pr-work-badge">{item.category}</span>
     </div>
@@ -46,23 +46,23 @@ function ShowcaseCard({ item, a11y }) {
       <div className="pr-hj-stage rv">
         <div className="pr-hj-device pr-hj-laptop">
           <div className="pr-hj-laptop-screen">
-            <Image src={laptop.src} alt={laptop.alt} width={laptop.width} height={laptop.height} sizes="(min-width: 760px) 840px, 1px" quality={90} />
+            <Image src={laptop.src} alt={laptop.alt} width={laptop.width} height={laptop.height} sizes="(min-width: 760px) 840px, 1px" quality={82} />
           </div>
           <span className="pr-hj-laptop-base" aria-hidden="true"></span>
         </div>
         <div className="pr-hj-device pr-hj-phone pr-hj-phone-home">
           <div className="pr-hj-phone-screen">
-            <Image src={home.src} alt={home.alt} width={home.width} height={home.height} sizes="(max-width: 759px) 34vw, 1px" quality={90} />
+            <Image src={home.src} alt={home.alt} width={home.width} height={home.height} sizes="(max-width: 759px) 34vw, 1px" quality={82} />
           </div>
         </div>
         <div className="pr-hj-device pr-hj-phone pr-hj-phone-products">
           <div className="pr-hj-phone-screen">
-            <Image src={products.src} alt={products.alt} width={products.width} height={products.height} sizes="(max-width: 759px) 34vw, 280px" quality={90} />
+            <Image src={products.src} alt={products.alt} width={products.width} height={products.height} sizes="(max-width: 759px) 34vw, 280px" quality={82} />
           </div>
         </div>
         <div className="pr-hj-device pr-hj-phone pr-hj-phone-dates">
           <div className="pr-hj-phone-screen">
-            <Image src={dates.src} alt={dates.alt} width={dates.width} height={dates.height} sizes="(min-width: 760px) 280px, 1px" quality={90} />
+            <Image src={dates.src} alt={dates.alt} width={dates.width} height={dates.height} sizes="(min-width: 760px) 280px, 1px" quality={82} />
           </div>
         </div>
         <span className="pr-work-badge pr-hj-badge-media">{item.category}</span>

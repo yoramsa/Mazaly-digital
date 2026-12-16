@@ -109,7 +109,7 @@ export default function OfferTeaser({ lang }) {
         <div className="ot-crystals" data-orbit aria-hidden="true">
           {CRYSTALS.map(([id, width, height]) => (
             <span className={`ot-crystal ot-crystal-${id}`} key={id}>
-              <Image src={`/images/tarifs/cristal-${id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 130px, 440px" quality={90} />
+              <Image src={`/images/tarifs/cristal-${id}.webp`} alt="" width={width} height={height} sizes="(max-width: 899px) 130px, 440px" quality={82} />
             </span>
           ))}
         </div>
