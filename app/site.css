@@ -46,7 +46,7 @@
 .pr-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--pr-bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .pr-header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .pr-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--pr-title); text-decoration: none; }
-.pr-brand-mark { width: 42px; height: 42px; flex: none; border-radius: 12px; box-shadow: 0 10px 20px -12px rgba(110, 11, 207, 0.8); }
+.pr-brand-mark { width: auto; height: 42px; flex: none; }
 .pr-brand-name { font-family: var(--font-jakarta), sans-serif; font-weight: 800; font-size: 15px; line-height: 1.02; letter-spacing: 0.01em; }
 .pr-header-tools { display: flex; align-items: center; gap: 6px; }
 .pr-lang { position: relative; }
@@ -462,7 +462,7 @@
   .pr-work:not(.pr-work-showcase) .pr-work-media { flex: 1 1 auto; aspect-ratio: auto; min-height: 250px; }
   .pr-root .wa-bubble { display: none; }
   .pr-eyebrow { letter-spacing: 0.18em; }
-  .pr-brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+  .pr-brand-mark { height: 38px; }
   .pr-brand-name { font-size: 14px; }
   .pr-hero-actions .pr-btn { flex: 1 1 100%; }
   .pr-contact .pr-banner-card { padding: 22px 18px 18px; }

@@ -43,7 +43,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .top.stuck { border-bottom-color: var(--line); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1; text-decoration: none; direction: ltr; unicode-bidi: isolate; }
-.brand-mark { width: 30px; height: 30px; flex: none; border-radius: 9px; object-fit: cover; }
+.brand-mark { width: auto; height: 30px; flex: none; }
 .brand-sub { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav-link { display: inline-flex; align-items: center; min-height: 24px; font-size: 0.95rem; color: var(--dim); text-decoration: none; transition: color 0.15s; }
