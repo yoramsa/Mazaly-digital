@@ -5,7 +5,7 @@ import Image from "next/image";
 import SiteEffects from "@/components/site/SiteEffects";
 import SiteDock from "@/components/site/SiteDock";
 import WhatsappFloat from "@/components/WhatsappFloat";
-import { ArrowUpRight, Chevron, Burger, Close } from "@/components/site/SiteIcons";
+import { ArrowRight, ArrowUpRight, Chevron, Burger, Close } from "@/components/site/SiteIcons";
 import { waLink } from "@/lib/site";
 
 // Le bouton WhatsApp flottant s'efface quand une zone marquée data-wa-hide est visible
@@ -59,12 +59,15 @@ const jsFlag = "document.documentElement.classList.add('pr-js')";
 export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass = "", variant = "home", children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [current, setCurrent] = useState(null);
   const langRef = useRef(null);
+  const menuRef = useRef(null);
   const nav = variant === "home" ? shell.nav.map(({ id, label }) => ({ id, label })) : shell.nav;
   const dockItems = nav.map((item, i) => ({ id: item.id, num: String(i + 1).padStart(2, "0"), label: item.label, short: item.label, href: item.href }));
   const inQuietZone = useHideFloatingButton();
   const scrolledAway = useScrollAway();
   const waHidden = inQuietZone || scrolledAway;
+  const activeId = nav.some((item) => item.id === current) ? current : nav[0]?.id;
   const sectionHref = (id) => (variant === "home" ? `#${id}` : `${homeHref}#${id}`);
 
   useEffect(() => {
@@ -77,21 +80,31 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
     function onClick(e) {
       if (langRef.current && !langRef.current.contains(e.target)) setLangOpen(false);
     }
-    function onResize() {
-      if (window.innerWidth >= 1024) setMenuOpen(false);
-    }
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
-    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
-      window.removeEventListener("resize", onResize);
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    const header = menuRef.current.closest(".pr-header");
+    const behind = [...header.parentElement.children].filter((el) => el !== header);
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    behind.forEach((el) => (el.inert = true));
+    menuRef.current.querySelector(".pr-menu-scroll").scrollTop = 0;
+    return () => {
+      root.style.overflow = overflow;
+      behind.forEach((el) => (el.inert = false));
+    };
+  }, [menuOpen]);
+
   return (
-    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""} ${fontClass}`}>
+    <div className={`pr-root pr-${variant}${waHidden ? " pr-wa-hidden" : ""}${menuOpen ? " pr-menu-open" : ""} ${fontClass}`}>
       <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       <SiteEffects />
       {variant !== "pricing" && <WhatsappFloat lang={lang} message={shell.whatsappMessage} />}
@@ -103,7 +116,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
             <span className="pr-brand-name" dir="ltr">MAZALY<br />DIGITAL</span>
           </a>
 
-          <SiteDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} current={variant === "pricing" ? "tarifs" : null} />
+          <SiteDock items={dockItems} label={shell.a11y.nav} hrefBase={variant === "home" ? "" : homeHref} current={variant === "pricing" ? "tarifs" : null} onActive={setCurrent} />
 
           <div className="pr-header-tools">
             <div className="pr-lang" ref={langRef}>
@@ -142,21 +155,36 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
           </div>
         </div>
 
-        {menuOpen && (
-          <nav className="pr-menu" id="pr-menu" aria-label={shell.a11y.nav}>
-            <div className="pr-wrap">
+        <div className={`pr-menu${menuOpen ? " is-open" : ""}`} id="pr-menu" ref={menuRef}>
+          <div className="pr-menu-stage pr-wrap" aria-hidden="true">
+            <span className="pr-menu-ribbon">
+              <img src="/images/menu/ruban.webp" alt="" width={506} height={1500} decoding="async" fetchPriority="low" />
+            </span>
+          </div>
+          <div className="pr-menu-scroll">
+            <nav className="pr-wrap pr-menu-nav" aria-label={shell.a11y.nav}>
               {nav.map((item, i) => (
-                <a className="pr-menu-link" href={item.href || sectionHref(item.id)} key={item.id} onClick={() => setMenuOpen(false)}>
-                  <span className="pr-nav-num">{String(i + 1).padStart(2, "0")}</span>
-                  {item.label}
+                <a
+                  className={`pr-menu-link${item.id === activeId ? " is-active" : ""}`}
+                  style={{ "--i": i }}
+                  href={item.href || sectionHref(item.id)}
+                  key={item.id}
+                  aria-current={item.id === activeId ? (item.href ? "page" : "location") : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="pr-menu-row">
+                    <span className="pr-nav-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="pr-menu-label">{item.label}</span>
+                    <span className="pr-menu-go"><ArrowRight /></span>
+                  </span>
                 </a>
               ))}
               <a className="pr-btn pr-btn-primary pr-menu-cta" href={waLink(shell.whatsappMessage)}>
                 {shell.ctaLabel} <ArrowUpRight className="pr-btn-icon" />
               </a>
-            </div>
-          </nav>
-        )}
+            </nav>
+          </div>
+        </div>
       </header>
 
       {children}

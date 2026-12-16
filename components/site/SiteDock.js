@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // Barre de navigation numérotée de l'ancien site (pastille glissante, progression, dock mobile),
 // reprise avec les mêmes classes mz-dock* ; hrefBase permet de pointer vers l'accueil depuis
 // les pages secondaires. Le style clair est défini dans site.css sous .pr-root.
-export default function SiteDock({ items, label, hrefBase = "", current = null }) {
+export default function SiteDock({ items, label, hrefBase = "", current = null, onActive }) {
   const navRef = useRef(null);
   const listRef = useRef(null);
   const indicatorRef = useRef(null);
@@ -13,6 +13,10 @@ export default function SiteDock({ items, label, hrefBase = "", current = null }
   const [active, setActive] = useState(current);
   const [docked, setDocked] = useState(false);
   const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    onActive?.(active);
+  }, [active, onActive]);
 
   useEffect(() => {
     const sections = items.map((it) => document.getElementById(it.id)).filter(Boolean);
