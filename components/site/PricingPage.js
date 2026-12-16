@@ -163,6 +163,7 @@ export default function PricingPage({ lang, fontClass }) {
           <div className="pr-wrap tf-stage-in">
             <PlanCards lang={lang} vat={vat} source="pricing" />
             <div className="tf-foot">
+              <p className="tf-scope-note">{t.scopeNote}</p>
               <ul className="tf-values">
                 {t.values.map(([title, text], i) => (
                   <li key={title}>

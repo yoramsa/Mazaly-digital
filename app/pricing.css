@@ -127,6 +127,7 @@
 .tf-stage :focus-visible { outline-color: #fff; }
 
 .tf-foot { position: relative; z-index: 2; display: grid; gap: 22px; margin-top: 92px; }
+.tf-scope-note { grid-column: 1 / -1; justify-self: center; max-width: 46em; margin: 0; color: #efe4fb; font-size: 14.5px; font-weight: 500; line-height: 1.5; text-align: center; text-wrap: balance; }
 .tf-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin: 0; padding: 22px 18px; border-radius: 28px; background: #fdf8ff; list-style: none; color: #2b0a5c; }
 .tf-values li { display: grid; justify-items: start; gap: 8px; min-width: 0; }
 .tf-values svg { width: 34px; height: 34px; flex: none; fill: none; stroke: #6d1fd0; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
