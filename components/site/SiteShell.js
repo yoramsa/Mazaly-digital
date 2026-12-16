@@ -89,7 +89,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen || !window.matchMedia("(max-width: 759px)").matches) return;
     const root = document.documentElement;
     const header = menuRef.current.closest(".pr-header");
     const behind = [...header.parentElement.children].filter((el) => el !== header);
