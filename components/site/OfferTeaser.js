@@ -84,7 +84,7 @@ export default function OfferTeaser({ lang }) {
   useTeaserThread(ref);
 
   return (
-    <section className="ot" ref={ref} aria-labelledby="ot-title" data-wa-hide>
+    <section className="ot" id="tarifs" ref={ref} aria-labelledby="ot-title" data-wa-hide>
       <svg className="ot-wave" data-wave viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 108C90 84 200 98 320 102S560 70 700 32 1000 18 1180 30 1360 34 1440 14V0H0Z" />
       </svg>

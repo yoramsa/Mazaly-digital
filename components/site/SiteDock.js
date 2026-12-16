@@ -9,6 +9,7 @@ export default function SiteDock({ items, label, hrefBase = "", current = null }
   const navRef = useRef(null);
   const listRef = useRef(null);
   const indicatorRef = useRef(null);
+  const pinned = useRef(false);
   const [active, setActive] = useState(current);
   const [docked, setDocked] = useState(false);
   const [typing, setTyping] = useState(false);
@@ -17,11 +18,24 @@ export default function SiteDock({ items, label, hrefBase = "", current = null }
     const sections = items.map((it) => document.getElementById(it.id)).filter(Boolean);
     if (!sections.length || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && !pinned.current && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    const release = () => {
+      if (!pinned.current) return;
+      pinned.current = false;
+      sections.forEach((s) => {
+        io.unobserve(s);
+        io.observe(s);
+      });
+    };
+    const gestures = ["wheel", "touchmove", "keydown"];
+    gestures.forEach((name) => window.addEventListener(name, release, { passive: true }));
+    return () => {
+      io.disconnect();
+      gestures.forEach((name) => window.removeEventListener(name, release));
+    };
   }, [items]);
 
   useEffect(() => {
@@ -94,7 +108,10 @@ export default function SiteDock({ items, label, hrefBase = "", current = null }
                 data-id={it.id}
                 className={`mz-dock-link${isActive ? " is-active" : ""}`}
                 aria-current={isActive ? (it.href ? "page" : "location") : undefined}
-                onClick={() => setActive(it.id)}
+                onClick={() => {
+                  pinned.current = true;
+                  setActive(it.id);
+                }}
               >
                 <span className="mz-dock-num" aria-hidden="true">{it.num}</span>
                 <span className="mz-dock-label">

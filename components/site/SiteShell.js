@@ -60,7 +60,8 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
-  const dockItems = shell.nav.map((item, i) => ({ id: item.id, num: String(i + 1).padStart(2, "0"), label: item.label, short: item.label, href: item.href }));
+  const nav = variant === "home" ? shell.nav.map(({ id, label }) => ({ id, label })) : shell.nav;
+  const dockItems = nav.map((item, i) => ({ id: item.id, num: String(i + 1).padStart(2, "0"), label: item.label, short: item.label, href: item.href }));
   const inQuietZone = useHideFloatingButton();
   const scrolledAway = useScrollAway();
   const waHidden = inQuietZone || scrolledAway;
@@ -144,7 +145,7 @@ export default function SiteShell({ lang, shell, homeHref, switchHref, fontClass
         {menuOpen && (
           <nav className="pr-menu" id="pr-menu" aria-label={shell.a11y.nav}>
             <div className="pr-wrap">
-              {shell.nav.map((item, i) => (
+              {nav.map((item, i) => (
                 <a className="pr-menu-link" href={item.href || sectionHref(item.id)} key={item.id} onClick={() => setMenuOpen(false)}>
                   <span className="pr-nav-num">{String(i + 1).padStart(2, "0")}</span>
                   {item.label}
