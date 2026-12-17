@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowRight } from "@/components/site/SiteIcons";
 import { smooth, WAVE } from "@/components/site/useLightThread";
-import { formatPrice, startingMonthly, startingPrice } from "@/data/plans";
+import { formatPrice, startingPrice } from "@/data/plans";
 import { pricingPath } from "@/lib/content.pricing";
 import { teaser } from "@/lib/content.teaser";
 import { track } from "@/lib/analytics";
@@ -120,7 +120,8 @@ export default function OfferTeaser({ lang }) {
           <p className="ot-lead">{t.lead}</p>
           <div className="ot-offer">
             <p className="ot-price">
-              <span>{t.intro}</span> <strong>{formatPrice(startingPrice, lang)}</strong> <b>{t.monthly(formatPrice(startingMonthly, lang))}</b>
+              <span>{t.intro}</span> <strong>{formatPrice(startingPrice, lang)}</strong> <b>{t.after}</b>
+              <small>{t.detail}</small>
             </p>
             <a className="ot-btn" href={pricingPath[lang]} onClick={() => track("pricing_click", { lang, source: "home-teaser" })}>
               {t.button} <ArrowRight className="ot-arrow" />

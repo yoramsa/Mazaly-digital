@@ -29,7 +29,8 @@
 .ot-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; margin: 0; font-variant-numeric: tabular-nums; }
 .ot-price span { flex: 0 0 100%; color: #efe4fb; font-size: 16px; font-weight: 600; }
 .ot-price strong { font-size: clamp(38px, 3.4vw, 48px); font-weight: 800; line-height: 1.2; letter-spacing: -0.045em; white-space: nowrap; }
-.ot-price b { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.ot-price b { font-size: 18px; font-weight: 700; text-wrap: balance; }
+.ot-price small { flex: 0 0 100%; margin-top: 4px; color: #efe4fb; font-size: 14px; font-weight: 600; }
 .ot-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 13px; width: 100%; max-width: 380px; min-height: 62px; padding: 0 26px; border: 2px solid #ffc9ec; border-radius: 999px; background: linear-gradient(100deg, #3a12b8 0%, #9a1fd6 46%, #d93a86 82%, #e0574c 100%); box-shadow: 0 14px 34px -12px rgba(170, 30, 200, 0.7); color: #fff; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
 [dir="rtl"] .ot-btn { background: linear-gradient(260deg, #3a12b8 0%, #9a1fd6 46%, #d93a86 82%, #e0574c 100%); }
 .ot-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }

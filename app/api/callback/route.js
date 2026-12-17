@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { plans } from "@/data/plans";
+import { formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { cleanComment, cleanFirstName, normalizePhone } from "@/lib/phone";
 
@@ -27,6 +27,11 @@ function sameSite(req) {
   } catch {
     return false;
   }
+}
+
+function priceLine(plan) {
+  const price = (amount) => `${plan.from ? "dès " : ""}${formatPrice(amount)}`;
+  return plan.monthly ? pricing.fr.priceLineSub(price(plan.setup), price(plan.monthly)) : pricing.fr.priceLine(price(plan.setup));
 }
 
 const fail = (error, status) => Response.json({ ok: false, error }, { status });
@@ -77,7 +82,7 @@ export async function POST(req) {
     from,
     to,
     subject: `Nouveau prospect Mazaly Digital — ${planName}`,
-    text: [`Prénom : ${firstName}`, `Téléphone : ${phone}`, `Formule : ${planName}`, `Langue : ${LANGS[lang]}`, ...(comment ? [`\nCommentaire :\n${comment}`] : [])].join("\n"),
+    text: [`Prénom : ${firstName}`, `Téléphone : ${phone}`, `Formule : ${planName}`, ...(plan ? [priceLine(plan)] : []), `Langue : ${LANGS[lang]}`, ...(comment ? [`\nCommentaire :\n${comment}`] : [])].join("\n"),
   };
   const key = `callback-${createHash("sha256").update(JSON.stringify(message)).digest("hex")}`;
 

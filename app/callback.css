@@ -70,3 +70,4 @@
   .cb::backdrop, .cb.is-closing .cb-panel { transition: none; }
   .cb-crystal img, .cb-fill, .cb-form > *, .cb-form > *:nth-child(n), .cb-close, .cb-done h2, .cb-done p, .cb-panel.is-glowing .cb-crystal img { animation: none; }
 }
+.cb-price { margin: -4px 0 6px; font-size: 14.5px; font-weight: 600; line-height: 1.4; text-align: center; opacity: 0.92; text-wrap: balance; }

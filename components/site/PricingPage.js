@@ -55,7 +55,7 @@ function Bill({ lang, vat, onAsk }) {
             <b>{price(value(plan.setup))}</b>
           </p>
           <ol className="pr-bill-steps">
-            {t.bill.steps.map((step) => (
+            {t.bill.steps.filter((step) => step.id !== "monthly" || plan.monthly).map((step) => (
               <li key={step.id}>
                 <span className="pr-bill-when">{step.when}</span>
                 <span className="pr-bill-what">{step.what}</span>
@@ -64,9 +64,10 @@ function Bill({ lang, vat, onAsk }) {
             ))}
           </ol>
           <p className="pr-bill-total">
-            <span>{t.bill.year}</span>
+            <span>{plan.monthly ? t.bill.year : t.bill.totalStart}</span>
             <b>{price(value(firstYear(plan.setup, plan.monthly)))}</b>
           </p>
+          <p className="pr-bill-note">{plan.monthly ? t.bill.noteSub : t.bill.noteStart}</p>
           {plan.from && <p className="pr-bill-note">{t.bill.fromNote}</p>}
           <button
             type="button"
@@ -251,6 +252,7 @@ export default function PricingPage({ lang, fontClass }) {
           lang={lang}
           planId={ask.planId}
           planName={ask.planId ? t.plans[ask.planId].name : null}
+          vat={vat}
           crystal={CRYSTALS[ask.planId || "business"]}
           tone={TONES[ask.planId || "business"]}
           origin={ask.origin}

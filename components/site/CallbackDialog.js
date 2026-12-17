@@ -5,7 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Image from "next/image";
 import { Close } from "@/components/site/SiteIcons";
 import { cardPath } from "@/components/site/useLightThread";
-import { plans } from "@/data/plans";
+import { exactWithVat, formatPrice, plans } from "@/data/plans";
+import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 import { callback } from "@/lib/content.callback";
 import { cleanFirstName, COMMENT_MAX, normalizePhone } from "@/lib/phone";
@@ -36,7 +37,7 @@ function rest(paths, d) {
   });
 }
 
-export default function CallbackDialog({ lang, planId, planName, crystal, tone, origin, source, onClose }) {
+export default function CallbackDialog({ lang, vat = false, planId, planName, crystal, tone, origin, source, onClose }) {
   const t = callback[lang];
   const dialogRef = useRef(null);
   const panelRef = useRef(null);
@@ -57,6 +58,14 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
   const look = planId || "business";
   const index = plans.findIndex((plan) => plan.id === look);
   const rtl = lang === "he";
+  const plan = plans.find((item) => item.id === planId);
+  let priceLine = "";
+  if (plan) {
+    const text = pricing[lang];
+    const price = (amount) => `${plan.from ? `${text.from}${text.fromGap}` : ""}${formatPrice(vat ? exactWithVat(amount) : amount, lang)}`;
+    priceLine = plan.monthly ? text.priceLineSub(price(plan.setup), price(plan.monthly)) : text.priceLine(price(plan.setup));
+    if (vat) priceLine = priceLine.replace(lang === "fr" ? "HT" : text.vatLongOff, lang === "fr" ? "TTC" : text.vatLongOn);
+  }
 
   const outline = useCallback(() => {
     const { offsetWidth: w, offsetHeight: h } = panelRef.current;
@@ -290,6 +299,7 @@ export default function CallbackDialog({ lang, planId, planName, crystal, tone, 
             <form className="cb-form" onSubmit={submit} noValidate>
               {planId && <p className="cb-selected">{t.selected}</p>}
               <h2 className="cb-plan" id="cb-plan" lang={planId ? "en" : lang}>{planName || t.project}</h2>
+              {priceLine && <p className="cb-price">{priceLine}</p>}
               {input("firstName", nameRef, { type: "text", autoComplete: "given-name", autoCapitalize: "words", maxLength: 50, enterKeyHint: "next" })}
               {input("phone", phoneRef, { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", maxLength: 30, enterKeyHint: "send" })}
               <div className="cb-field">

@@ -64,7 +64,14 @@ export default function PlanCards({ lang, vat = false, source }) {
             <p className="tf-desc">{text.desc}</p>
             <p className="tf-price">
               <strong>{plan.from && <small>{t.from}{t.fromGap}</small>}{price(plan.setup)}</strong>
-              <span>{t.setupShort} + {price(plan.monthly)} {t.perMonth}</span>
+              {plan.monthly ? (
+                <span>{t.setupShort} + {price(plan.monthly)} {t.perMonth}</span>
+              ) : (
+                <>
+                  <span>{t.setupShort}</span>
+                  <em className="tf-nofee">{t.noFee}</em>
+                </>
+              )}
             </p>
             <ul className="tf-features">
               {text.features.map((feature) => <li key={feature}>{feature}</li>)}
@@ -82,6 +89,7 @@ export default function PlanCards({ lang, vat = false, source }) {
         lang={lang}
         planId={picked.id}
         planName={t.plans[picked.id].name}
+        vat={vat}
         crystal={CRYSTALS[picked.id]}
         tone={TONES[picked.id]}
         origin={picked.origin}
