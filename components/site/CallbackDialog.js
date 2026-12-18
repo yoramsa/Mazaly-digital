@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Image from "next/image";
 import { Close } from "@/components/site/SiteIcons";
 import { cardPath } from "@/components/site/useLightThread";
-import { exactWithVat, formatPrice, plans } from "@/data/plans";
+import { formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 import { callback } from "@/lib/content.callback";
@@ -37,7 +37,7 @@ function rest(paths, d) {
   });
 }
 
-export default function CallbackDialog({ lang, vat = false, planId, planName, crystal, tone, origin, source, onClose }) {
+export default function CallbackDialog({ lang, planId, planName, crystal, tone, origin, source, onClose }) {
   const t = callback[lang];
   const dialogRef = useRef(null);
   const panelRef = useRef(null);
@@ -62,9 +62,8 @@ export default function CallbackDialog({ lang, vat = false, planId, planName, cr
   let priceLine = "";
   if (plan) {
     const text = pricing[lang];
-    const price = (amount) => `${plan.from ? `${text.from}${text.fromGap}` : ""}${formatPrice(vat ? exactWithVat(amount) : amount, lang)}`;
+    const price = (amount) => `${plan.from ? `${text.from}${text.fromGap}` : ""}${formatPrice(amount, lang)}`;
     priceLine = plan.monthly ? text.priceLineSub(price(plan.setup), price(plan.monthly)) : text.priceLine(price(plan.setup));
-    if (vat) priceLine = priceLine.replace(lang === "fr" ? "HT" : text.vatLongOff, lang === "fr" ? "TTC" : text.vatLongOn);
   }
 
   const outline = useCallback(() => {

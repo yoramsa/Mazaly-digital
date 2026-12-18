@@ -1,5 +1,4 @@
 export const currency = "₪";
-export const vatRatePercent = 18;
 export const hourlyRate = 250;
 
 export const plans = [
@@ -10,7 +9,6 @@ export const plans = [
 
 export const startingPrice = plans[0].setup;
 
-export const exactWithVat = (amount) => Math.round(amount * (100 + vatRatePercent)) / 100;
 export const firstYear = (setup, monthly) => setup + monthly * 12;
 
 export function formatPrice(amount, lang = "fr") {

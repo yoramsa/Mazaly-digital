@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import CallbackDialog from "@/components/site/CallbackDialog";
-import { exactWithVat, formatPrice, plans } from "@/data/plans";
+import { formatPrice, plans } from "@/data/plans";
 import { pricing } from "@/lib/content.pricing";
 import { track } from "@/lib/analytics";
 
@@ -37,10 +37,10 @@ function Outline({ id }) {
   );
 }
 
-export default function PlanCards({ lang, vat = false, source }) {
+export default function PlanCards({ lang, source }) {
   const t = pricing[lang];
   const [picked, setPicked] = useState(null);
-  const price = (amount) => formatPrice(vat ? exactWithVat(amount) : amount, lang);
+  const price = (amount) => formatPrice(amount, lang);
 
   function pick(event, plan) {
     const box = event.currentTarget.getBoundingClientRect();
@@ -89,7 +89,6 @@ export default function PlanCards({ lang, vat = false, source }) {
         lang={lang}
         planId={picked.id}
         planName={t.plans[picked.id].name}
-        vat={vat}
         crystal={CRYSTALS[picked.id]}
         tone={TONES[picked.id]}
         origin={picked.origin}

@@ -8,7 +8,7 @@ import CallbackDialog from "@/components/site/CallbackDialog";
 import { useLightThread } from "@/components/site/useLightThread";
 import SiteShell from "@/components/site/SiteShell";
 import { ArrowRight, WhatsApp } from "@/components/site/SiteIcons";
-import { exactWithVat, firstYear, formatPrice, hourlyRate, plans } from "@/data/plans";
+import { firstYear, formatPrice, hourlyRate, plans } from "@/data/plans";
 import { englishShell, pricing, pricingLanguages, pricingPath } from "@/lib/content.pricing";
 import { homePath, shellContent } from "@/lib/content.site";
 import { track } from "@/lib/analytics";
@@ -19,16 +19,15 @@ function originOf(event) {
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
 }
 
-function Bill({ lang, vat, onAsk }) {
+function Bill({ lang, onAsk }) {
   const t = pricing[lang];
   const [planId, setPlanId] = useState("business");
   const plan = plans.find((p) => p.id === planId);
   const name = t.plans[planId].name;
-  const value = (amount) => (vat ? exactWithVat(amount) : amount);
   const price = (amount) => formatPrice(amount, lang);
 
-  const half = price(value(plan.setup / 2));
-  const amounts = { order: half, launch: half, monthly: `${price(value(plan.monthly))} ${t.perMonth}` };
+  const half = price(plan.setup / 2);
+  const amounts = { order: half, launch: half, monthly: `${price(plan.monthly)} ${t.perMonth}` };
 
   return (
     <section className="pr-bill-section" id="invoice">
@@ -48,11 +47,10 @@ function Bill({ lang, vat, onAsk }) {
         <div className="pr-bill" aria-live="polite">
           <p className="pr-bill-head">
             <span>{t.bill.head}</span>
-            <span>{vat ? t.vatOn : t.vatOff}</span>
           </p>
           <p className="pr-bill-line">
             <span>{t.bill.creation(name)}</span>
-            <b>{price(value(plan.setup))}</b>
+            <b>{price(plan.setup)}</b>
           </p>
           <ol className="pr-bill-steps">
             {t.bill.steps.filter((step) => step.id !== "monthly" || plan.monthly).map((step) => (
@@ -65,7 +63,7 @@ function Bill({ lang, vat, onAsk }) {
           </ol>
           <p className="pr-bill-total">
             <span>{plan.monthly ? t.bill.year : t.bill.totalStart}</span>
-            <b>{price(value(firstYear(plan.setup, plan.monthly)))}</b>
+            <b>{price(firstYear(plan.setup, plan.monthly))}</b>
           </p>
           <p className="pr-bill-note">{plan.monthly ? t.bill.noteSub : t.bill.noteStart}</p>
           {plan.from && <p className="pr-bill-note">{t.bill.fromNote}</p>}
@@ -104,12 +102,11 @@ function Ring({ side }) {
 
 export default function PricingPage({ lang, fontClass }) {
   const t = pricing[lang];
-  const [vat, setVat] = useState(false);
   const shell = { ...(lang === "en" ? englishShell : shellContent(lang)), languages: pricingLanguages };
   const stageRef = useRef(null);
   const [ask, setAsk] = useState(null);
   useLightThread(stageRef);
-  const rate = formatPrice(vat ? exactWithVat(hourlyRate) : hourlyRate, lang);
+  const rate = formatPrice(hourlyRate, lang);
 
   return (
     <SiteShell lang={lang} shell={shell} homeHref={homePath[lang] || "/"} switchHref={pricingPath} fontClass={fontClass} variant="pricing">
@@ -131,13 +128,6 @@ export default function PricingPage({ lang, fontClass }) {
                 </svg>
               </h1>
               <p className="tf-lead">{t.lead}</p>
-              <div className="tf-vat-row">
-                <div className="tf-vat" role="group" aria-label={t.vatLegend}>
-                  <button type="button" aria-pressed={!vat} onClick={() => setVat(false)}>{t.vatOff}</button>
-                  <button type="button" aria-pressed={vat} onClick={() => setVat(true)}>{t.vatOn}</button>
-                </div>
-                <p aria-live="polite">{vat ? t.vatNoteOn : t.vatNoteOff}</p>
-              </div>
             </div>
             <div className="tf-emblem" aria-hidden="true">
               <div className="tf-emblem-float">
@@ -171,7 +161,7 @@ export default function PricingPage({ lang, fontClass }) {
             <path stroke="#fff" strokeWidth="2.4" strokeOpacity="0.92" />
           </svg>
           <div className="pr-wrap tf-stage-in">
-            <PlanCards lang={lang} vat={vat} source="pricing" />
+            <PlanCards lang={lang} source="pricing" />
             <div className="tf-foot">
               <p className="tf-scope-note">{t.scopeNote}</p>
               <ul className="tf-values">
@@ -198,7 +188,7 @@ export default function PricingPage({ lang, fontClass }) {
           </div>
         </section>
 
-        <Bill lang={lang} vat={vat} onAsk={setAsk} />
+        <Bill lang={lang} onAsk={setAsk} />
 
         <section className="pr-scope">
           <div className="pr-wrap pr-scope-grid">
@@ -211,7 +201,7 @@ export default function PricingPage({ lang, fontClass }) {
             <div>
               <h2 className="pr-scope-title">{t.extra.title}</h2>
               <ul className="pr-scope-list pr-scope-out">
-                {t.extra.items(rate, vat ? t.vatLongOn : t.vatLongOff).map((item) => <li key={item}>{item}</li>)}
+                {t.extra.items(rate).map((item) => <li key={item}>{item}</li>)}
               </ul>
             </div>
           </div>
@@ -252,7 +242,7 @@ export default function PricingPage({ lang, fontClass }) {
           lang={lang}
           planId={ask.planId}
           planName={ask.planId ? t.plans[ask.planId].name : null}
-          vat={vat}
+         
           crystal={CRYSTALS[ask.planId || "business"]}
           tone={TONES[ask.planId || "business"]}
           origin={ask.origin}
